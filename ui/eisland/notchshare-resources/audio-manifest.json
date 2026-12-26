@@ -1,0 +1,51 @@
+[
+  {
+    "file": "AGENT.wav",
+    "output_sha256": "ab69d67fe17e48372be913739f1c158a48acbe7d07ca3e73ff9ddbb0ecb2e4b9",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 10604
+  },
+  {
+    "file": "GOMOKU.wav",
+    "output_sha256": "7851377e310420554b4d6f44c1f1d1122cc70144454bb61caf407803645eddc4",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 6764
+  },
+  {
+    "file": "Mokugyo.wav",
+    "output_sha256": "e73270efbdec649f6031d455bf95aae163e6edcde6a821ac4309b64bc693e308",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 16364
+  },
+  {
+    "file": "NOTIFICATION.wav",
+    "output_sha256": "af5843201347478506915b98e61c714082824110799e95b5f5fd1560560b83b0",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 17324
+  },
+  {
+    "file": "ALARM/ALARM_1.wav",
+    "output_sha256": "898c8c79fb3c43d2dee756dfd934fed58995d5f878c1d4da5c19759ee3402c31",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 79244
+  },
+  {
+    "file": "ALARM/ALARM_2.wav",
+    "output_sha256": "27dfefb639f0fca02043c1842eaf4b5f36a37fc3933f99779d3d9fbf82aa2b56",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 92204
+  },
+  {
+    "file": "ALARM/ALARM_3.wav",
+    "output_sha256": "76d259d98fe9b805d49200df83dacc59b06cb190e9ee086652b0307f56d27c9c",
+    "channels": 1,
+    "sample_rate": 24000,
+    "bytes": 89324
+  }
+]

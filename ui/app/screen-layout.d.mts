@@ -1,0 +1,12 @@
+export type Tile = {id:string,x:number,y:number};
+export type Edge = 'top'|'bottom'|'left'|'right';
+export const WIDTH:number, HEIGHT:number, LIMIT:number, SIDES:Edge[];
+export function row(ids:string[]):Tile[];
+export function valid(screens:Tile[],ids?:string[]):boolean;
+export function normalize(screens:Tile[]):Tile[];
+export function complete(screens:Tile[]|undefined,ids:string[]):Tile[];
+export function bounds(screens:Tile[]):{x:number,y:number,width:number,height:number};
+export function snap(screens:Tile[],id:string,x:number,y:number):Tile[];
+export function step(screens:Tile[],id:string,side:Edge):Tile[];
+export function edges(screens:Tile[],from:string,available:string[]):{id:string,side:Edge,start:number,end:number,offset:number}[];
+export function cross(screens:Tile[],from:string,available:string[],side:Edge,point:{x:number,y:number}):{id:string,side:Edge,point:{x:number,y:number}}|undefined;

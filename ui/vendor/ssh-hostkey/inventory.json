@@ -1,0 +1,10 @@
+{
+  "packages": {
+    "asn1": "0.2.6",
+    "bcrypt-pbkdf": "1.0.2",
+    "safer-buffer": "2.1.2",
+    "ssh2": "1.17.0",
+    "tweetnacl": "0.14.5"
+  },
+  "sha256": "3d3ec5355ea6e20a65be9a0bcb48da228d55d77f7d91a0aa524d6413270905d9"
+}

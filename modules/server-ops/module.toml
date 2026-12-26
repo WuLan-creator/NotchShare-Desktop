@@ -1,0 +1,20 @@
+id = "server-ops"
+title = "服务器与网站运维"
+version = "0.3.0"
+api = "1"
+kind = "builtin"
+platforms = ["windows", "linux"]
+permissions = ["net.peer", "notify", "hotkey", "settings"]
+
+[island]
+compact = ["trailing:pending-count"]
+expanded = "ui/Expanded"
+settings = "ui/Settings"
+priority = 95
+
+[events]
+publishes = ["server-ops.changed"]
+subscribes = ["device.online", "device.offline"]
+
+[actions]
+provides = ["pair_join", "pair_confirm", "submit", "auto_claim", "auto_release", "refresh", "auto_refresh", "shown", "later", "revoke", "repair_request", "repair_claim", "repair_heartbeat", "repair_result"]

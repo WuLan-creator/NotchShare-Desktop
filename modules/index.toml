@@ -1,0 +1,5 @@
+api = 1
+modules = ["server-ops"]
+
+[defaults]
+server-ops = true

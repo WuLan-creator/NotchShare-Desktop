@@ -1,0 +1,107 @@
+'use strict';
+const path=require('node:path'),fs=require('node:fs');
+const {atomic}=require('../updater/common.cjs');
+const {validPlace}=require('./island-geometry.cjs');
+const pages=['todo','ai','site','ssh','tools'];
+const enumerated={
+  theme:['system','light','night'],tone:['blue','iris','pine'],density:['normal','compact'],
+  dock:['top','left','right','floating','off'],metric:['link','activity','reminders'],
+  workload:['economy','balanced'],monitor:['primary','current'],
+};
+const switches=['autoHide','wallpaper','reduce','hover','showName','autoUpdate','quiet','fileNotices','todoNotices','siteNotices','updateNotices','remoteNotices'];
+function migrated(directory){
+  const names={todo:'todo',aiChat:'ai',websiteStatus:'site',serverStatus:'ssh',calculator:'tools',worldClock:'tools',toolbox:'tools',urlFavorites:'tools',wallpaperMarket:'tools'};
+  let items=[];
+  try{items=JSON.parse(fs.readFileSync(path.join(directory,'eIsland_store/notchshare-page-layout.json'),'utf8'));}catch{}
+  if(!Array.isArray(items))items=[];
+  const order=[],visible=new Set();
+  for(const row of items){
+    const id=names[row?.id];
+    if(!pages.includes(id))continue;
+    if(!order.includes(id))order.push(id);
+    if(row.visible===true)visible.add(id);
+  }
+  if(!items.some(item=>item?.id==='serverStatus')&&visible.has('site'))visible.add('ssh');
+  return {order:[...order,...pages.filter(id=>!order.includes(id))],hide:pages.filter(id=>!visible.has(id))};
+}
+function defaults(directory,platform=process.platform){
+  return {wallpaper:true,theme:'light',tone:'blue',density:'normal',dock:'top',autoHide:true,placement:null,hover:true,reduce:false,showName:true,metric:'link',
+    workload:platform==='win32'?'balanced':'economy',monitor:'primary',autoUpdate:true,quiet:false,
+    fileNotices:true,todoNotices:true,siteNotices:true,updateNotices:true,remoteNotices:true,...migrated(directory)};
+}
+function validate(patch){
+  const fail=()=>{throw Error('invalid_request');};
+  if(!patch||typeof patch!=='object'||Array.isArray(patch))fail();
+  for(const [name,value] of Object.entries(patch)){
+    if(name==='placement'&&validPlace(value))continue;
+    if(Object.hasOwn(enumerated,name)&&enumerated[name].includes(value))continue;
+    if(switches.includes(name)&&typeof value==='boolean')continue;
+    if(['hide','order'].includes(name)&&Array.isArray(value)&&new Set(value).size===value.length&&
+      value.every(id=>pages.includes(id))&&(name!=='order'||value.length===pages.length))continue;
+    fail();
+  }
+  return patch;
+}
+class Preferences {
+  constructor(directory,platform){
+    this.directory=directory;this.platform=platform;
+    this.file=path.join(directory,'workspace-settings.json');this.value=defaults(directory,platform);
+    this.first=!fs.existsSync(this.file);this.error='';
+    if(!this.first)try{
+      if(fs.statSync(this.file).size>16384)throw Error();
+      this.value={...this.value,...validate(JSON.parse(fs.readFileSync(this.file,'utf8')))};
+    }catch{this.error='storage_error';this.value.autoUpdate=false;}
+  }
+  save(patch,reset=false){
+    if(this.error&&!reset)throw Error('storage_error');
+    const next=reset?defaults(this.directory,this.platform):{...this.value,...validate(patch)};
+    if(!reset&&!Object.hasOwn(patch,'placement')&&('dock' in patch||'monitor' in patch)){
+      if(patch.dock!=='floating'&&(!patch.monitor||next.dock!=='floating'))next.placement=null;
+      else if(next.placement&&patch.monitor)next.placement={...next.placement,display:-1};
+    }
+    try{atomic(this.file,next);}catch{throw Error('storage_error');}
+    this.error='';this.value=next;return next;
+  }
+}
+// Treat only an explicit minimize or hide as time away. A covered Mac
+// window may report isVisible() === false while the user still needs it.
+class WindowActivity{
+  constructor(){this.foreground();}
+  foreground(){this.mode='active';this.since=0;}
+  hide(now=Date.now()){this.mode='hidden';this.since=now;}
+  minimize(now=Date.now()){this.mode='minimized';this.since=now;}
+  get releasable(){return this.mode==='hidden';}
+  idle(now=Date.now()){
+    return this.mode!=='active'&&now-this.since>=(this.releasable?12000:60000);
+  }
+}
+// The GUI and the supervisor have separate gates. A slow native chooser or
+// a transfer which starts during download must never authorize a restart.
+function canRestart({state,active=false,editing=false,held=false,automatic=false,visible=false,restorePrompts}){
+  if(!state||!state.id||active||editing||held||state.verificationOpen||state.pairCodeRequest||state.kvm?.active||
+     state.remote?.credential||state.remote?.setting||state.remote?.host?.pending?.length||
+     state.remote?.incoming?.some(s=>['waiting','approved'].includes(s.state))||
+     (state.remote?.controller&&state.remote.controller.state!=='ended')||
+     state.pairs?.length||state.modules?.views?.['server-ops']?.pairs?.length||
+     state.modules?.views?.['server-ops']?.requests?.some(r=>['recognizing','shown','submitted','verifying'].includes(r.state))||
+     state.transfers?.some(t=>!['completed','failed','cancelled','declined','expired','paused'].includes(t.state)))return false;
+  if(!automatic)return true;
+  if(visible||state.error==='core_unavailable'||state.desktop?.error)return false;
+  // Acknowledgement can wait across a restart if the same reminder will be restored.
+  return !state.desktop?.prompts?.length||restorePrompts?.()===true;
+}
+function compact(state,preferences){
+  const peers=state.peers||[];
+  const selected=peers.find(p=>p.id===state.sharing?.peer)||(!state.sharing?.peer&&peers.length===1?peers[0]:undefined);
+  const live=state.transfers?.filter(t=>['sending','receiving','offered','preparing','transferring','waiting'].includes(t.state)).length||0;
+  const incoming=state.transfers?.filter(t=>t.direction==='receive'&&t.state==='offered').length||0;
+  const received=state.transfers?.reduce((last,t)=>t.direction==='receive'&&t.state==='completed'?Math.max(last,Number(t.updated)||0):last,0)||0;
+  // Interactive sessions already show their own persistent Stop banner.
+  const remoteActive=!!state.remote?.incoming?.some(s=>s.state==='approved'&&!s.interactive);
+  const count=(state.desktop?.prompts?.length||0)+(state.desktop?.advanceReminders?.length||0)+(state.modules?.urgent||0)+(state.pairs?.length||0)+(state.pairCodeRequest?1:0);
+  return {link:state.error==='core_unavailable'?'error':!peers.length?'empty':!selected?'multiple':!selected.online?'offline':selected.path==='direct'?'direct':'relay',
+    delay:selected?.online&&Number.isFinite(selected.rtt_ms)?Math.max(0,Math.round(selected.rtt_ms)):null,live,count,
+    keyboard:!!state.kvm?.enabled,active:!!state.kvm?.active,clip:!!state.clipboard?.enabled,update:state.updates?.state==='staged',
+    incoming,received,remoteActive,metric:preferences.metric,dock:preferences.dock,autoHide:preferences.autoHide,placement:preferences.placement,hover:preferences.hover,reduce:preferences.reduce||preferences.workload==='economy'};
+}
+module.exports={Preferences,WindowActivity,canRestart,compact,defaults,validate};

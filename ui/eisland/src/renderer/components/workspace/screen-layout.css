@@ -1,0 +1,46 @@
+.screenSet{padding-bottom:10px}
+.screenSet>.row:first-child{padding-block:14px}
+.screenSet .row .copy{min-width:0}
+.screenTitle,.screenLegend,.screenControls{display:flex;align-items:center;gap:10px;min-width:0}
+.screenTitle{padding:14px 0 2px}
+.screenCaption,.screenControls,.screenLegend{font-size:12.5px;color:var(--muted);line-height:1.6}
+.screenCaption{margin:1px 0 14px}
+.screenGrid{
+  background:radial-gradient(circle at center,color-mix(in srgb,var(--sub) 22%,transparent) .9px,transparent 1px) center/15px 15px,var(--fill);
+  box-shadow:inset 0 0 0 1px var(--line);border-radius:14px;position:relative;overflow:hidden;isolation:isolate;
+  user-select:none;touch-action:none
+}
+.screenGrid button.monitorTile,.screenGrid .landing{
+  position:absolute;border-radius:10px;overflow:hidden;padding:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;font-variant-numeric:tabular-nums;touch-action:none;
+}
+.screenGrid button.monitorTile{
+  background:linear-gradient(148deg,#506c91,#243c60 82%);box-shadow:0 2px 6px var(--shade),inset 0 0 0 2px #14254652;
+  color:#fff;cursor:grab;line-height:1.25;border:0;outline-offset:1px;
+}
+.screenGrid button.monitorTile[data-local=true]{background:linear-gradient(144deg,#448eff,#275fdd 60%,#1e4ba7);box-shadow:inset 0 0 0 2px #1748ad7a,0 3px 10px var(--shade)}
+.screenGrid button.monitorTile[data-on=false]{color:var(--muted);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line)}
+.screenGrid .monitorTile[data-chosen=true],.screenGrid .monitorTile:focus-visible{outline:2px solid var(--accent);z-index:2}
+.screenGrid button.monitorTile:not(:disabled):hover{filter:brightness(1.07)}
+.screenGrid button.monitorTile[data-moving=true]{z-index:4;box-shadow:0 7px 15px var(--shade);opacity:.9;cursor:grabbing}
+.screenGrid .landing{background:var(--tint);border:2px dashed var(--accent);z-index:3;pointer-events:none}
+.monitorTile b{font-size:clamp(13px,calc(32px * var(--screen-scale)),34px);font-weight:550;letter-spacing:-.03em}
+.monitorTile>span{max-width:87%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,calc(12px * var(--screen-scale)),13px);font-weight:500}
+.monitorTile em,.monitorTile .pip{position:absolute;right:8px;top:8px}
+.monitorTile .pip:not(.gray){background:#50d19a;box-shadow:0 0 0 2px #18385c33}
+.monitorTile em{font-style:normal;font-size:10px;background:#ffffff2e;border-radius:5px;padding:1px 5px;top:6px}
+.screenGrid[data-small=true] .monitorTile :is(span,em,i){display:none}
+.screenLegend{padding:10px 3px 12px;border-bottom:1px solid var(--hair);gap:7px}
+.screenLegend .i{--sz:16px}.screenLegend strong{font-weight:600}
+.screenIndex{width:32px;height:24px;display:grid;place-items:center;border:1px solid var(--line);background:var(--fill);color:var(--ink);font-size:13px;border-radius:5px}
+.screenControls{padding:13px 0 4px;border-top:1px solid var(--hair);gap:8px}
+.screenControls button{flex:none}
+.macAccess{margin-top:24px}
+.macAccess>.section,.macFind>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.macAccess p.screenCaption{margin-top:-8px}
+.macFind{border-top:1px solid var(--hair);padding:11px 0 14px}
+.macFind>div{justify-content:space-between}
+.macFind strong{font-size:13px;font-weight:550}
+.macFind p{margin:3px 0 0;color:var(--muted);font-size:12.5px;line-height:1.7}
+.macFind code{user-select:text;color:var(--ink);font:12px ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:760px){.screenControls{flex-wrap:wrap}.screenControls [role=status]{flex:1 1 100%}}

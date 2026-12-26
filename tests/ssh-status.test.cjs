@@ -1,0 +1,197 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {SshStatus,address,parseHostKey,sshCommandError}=require('../ui/app/ssh-status.cjs');
+const frame=['NS_SSH_V1','at\t1700000000','cpu1\t1\t0\t0\t1\t0\t0\t0\t0','cpu2\t2\t0\t0\t2\t0\t0\t0\t0','load\t0\t0\t0','uptime\t60','memory\t1\t2','swap\t0\t0','disk\t1\t2\t/','process\t1\t1.0\t2\tinit','end'].join('\n');
+function scan(seed){const a=Buffer.from('ssh-ed25519'),s=Buffer.alloc(4);s.writeUInt32BE(a.length);return 'example '+a.toString()+' '+Buffer.concat([s,a,Buffer.from([0,0,0,32]),Buffer.alloc(32,seed)]).toString('base64')}
+function fixture(t){
+ const d=fs.mkdtempSync(path.join(os.tmpdir(),'notch-ssh-test-')),file=path.join(d,'identity');
+ fs.writeFileSync(file,'fixture-only');let now=0,seed=1,fail=false,calls=[];
+ const a=new SshStatus({directory:d,choose:()=>file,now:()=>now,exec:async(tool,args,input,cwd)=>{
+  calls.push(tool);if(tool==='ssh-keyscan')return scan(seed);
+  assert.equal(tool,'ssh');assert(args.includes('StrictHostKeyChecking=yes'));assert(args.includes('ClearAllForwardings=yes'));assert.equal(args.at(-1),'sh -s');
+  assert.equal(fs.readFileSync(path.join(cwd,'known_hosts'),'utf8'),'notchshare-status '+scan(seed).split(' ').slice(1).join(' ')+'\n');
+  if(fail)throw Error('ssh_auth');return frame;
+ }});
+ t.after(()=>{a.close();for(const n of ['identity','ssh-status-v1.json'])fs.rmSync(path.join(d,n),{force:true});fs.rmdirSync(d)});
+ const inspect=async keyRef=>a.inspect({host:'srv.example',user:'reader',port:22,keyRef:keyRef??(await a.chooseKey()).keyRef});
+ return {a,d,file,calls,inspect,advance:ms=>now+=ms,rotate:()=>seed++,deny:(value=true)=>fail=value};
+}
+test('only a single literal host or DNS name, port and login are accepted',()=>{
+ for(const h of ['-v','*.example','10.0.0.0/8','a b','user@host','srv;cmd','a\nb','::1%provider'])assert.throws(()=>address({host:h,user:'user',port:22}),/ssh_address/);
+ for(const [port,user] of [[0,'user'],[22,'-oOption'],[65536,'user']])assert.throws(()=>address({host:'localhost',user,port}),/ssh_address/);
+ assert.equal(address({host:'[::1]',port:22,user:'reader'}).host,'::1');
+ assert.throws(()=>parseHostKey('host ssh-ed25519 YWJj'),/ssh_unreachable/);
+});
+test('classifies native scanner negotiation independently of authentication and reachability',()=>{
+ for(const [message,expected] of [
+  ['choose_kex: unsupported KEX method sntrup761x25519-sha512@openssh.com','negotiation'],
+  ['no matching host key type found','negotiation'],['Connection refused','refused'],
+  ['Could not resolve hostname example.invalid','dns'],['Connection timed out','timeout'],
+  ['Host key verification failed','changed'],['Permission denied (publickey)','auth'],
+ ])assert.equal(sshCommandError('ssh-keyscan',message,1),expected);
+});
+test('incompatible scanner uses only the requested endpoint and cannot silently authenticate, replace a pin or save a profile',async t=>{
+ const f=fixture(t),original=f.a.exec;let bytes=scan(1),calls=0;
+ f.a.exec=(tool,...args)=>tool==='ssh-keyscan'?Promise.reject(Error('ssh_negotiation')):original(tool,...args);
+ f.a.probe=async(endpoint,signal)=>{calls++;assert.deepEqual(endpoint,{host:'srv.example',port:22});assert(!signal.aborted);return bytes};
+ const x=await f.inspect();assert.equal(calls,1);assert.equal(x.fingerprint,parseHostKey(bytes).fingerprint);
+ assert.deepEqual(f.calls,[]);assert.equal(f.a.view().hosts.length,0);
+ await f.a.connect(x.ticket);assert.deepEqual(f.calls,['ssh']);bytes=scan(2);
+ await assert.rejects(f.inspect(),/ssh_changed/);assert.equal(f.a.view().hosts.length,1);
+ for(const code of ['ssh_timeout','ssh_refused','ssh_changed','ssh_dns']){
+  f.a.exec=async()=>{throw Error(code)};await assert.rejects(f.inspect(),new RegExp(code));
+ }
+ assert.equal(calls,2);
+});
+test('key selection, fingerprint, one-use consent, successful read, restart, independent removal',async t=>{
+ const f=fixture(t),{a}=f;const x=await f.inspect();assert.match(x.fingerprint,/^SHA256:/);
+ assert.deepEqual(f.calls,['ssh-keyscan']);assert.deepEqual(a.view(),{hosts:[]});
+ const {id,sample}=await a.connect(x.ticket);assert.equal(sample.processes[0].name,'init');
+ await assert.rejects(a.connect(x.ticket),/ssh_expired/);
+ assert(!JSON.stringify(a.view()).includes(f.file));assert(!fs.readFileSync(a.file,'utf8').includes('fixture-only'));
+ const again=new SshStatus({directory:f.d});
+ assert.deepEqual(a.view().hosts,[{id,host:'srv.example',port:22,user:'reader',sample}]);
+ assert.deepEqual(again.view().hosts,[{id,host:'srv.example',port:22,user:'reader',sample:null}]);again.close();
+ f.advance(16000);assert.equal((await a.read(id)).cpu,50);assert.equal(f.calls.filter(x=>x==='ssh').length,2);
+ f.rotate();await assert.rejects(f.inspect(),/ssh_changed/);
+ assert(a.remove(id));await assert.rejects(a.read(id),/ssh_missing/);assert(fs.existsSync(f.file));
+});
+test('failed and expired connections do not persist or return fake samples',async t=>{
+ const f=fixture(t);const stale=await f.inspect();f.advance(300001);await assert.rejects(f.a.connect(stale.ticket),/ssh_expired/);
+ const x=await f.inspect();f.deny();await assert.rejects(f.a.connect(x.ticket),/ssh_auth/);assert.equal(f.a.view().hosts.length,0);
+ await assert.rejects(f.a.inspect({host:'safe',port:22,user:'user',keyRef:f.file}),/ssh_expired/);
+});
+
+test('SSH summary shares a read with the detail panel and stops showing expired samples',async t=>{
+ const f=fixture(t),{a}=f;
+ assert.equal(a.overview(),null);
+ const {id}=await a.connect((await f.inspect()).ticket);
+ assert.equal(a.overview().sample.cpu,50);
+ assert(!Object.hasOwn(a.overview().sample,'processes'));
+ f.advance(30000);
+ a.overview();
+ await a.read(id);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(f.calls.filter(tool=>tool==='ssh').length,2);
+ assert.equal(a.overview().sample.at,30000);
+ f.deny();
+ f.advance(45001);
+ assert.equal(a.overview().sample,null);
+ await assert.rejects(a.read(id),/ssh_auth/);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(a.overview().error,'ssh_auth');
+ assert(a.remove(id));
+ assert.equal(a.overview(),null);
+});
+
+test('details return the last samples without waiting for SSH and background polling keeps the viewed host warm',async t=>{
+ const f=fixture(t),{a}=f;
+ const first=await a.connect((await f.inspect()).ticket);
+ const ticket=await a.inspect({host:'second.example',user:'reader',port:22,keyRef:(await a.chooseKey()).keyRef});
+ const second=await a.connect(ticket.ticket);
+ await a.read(second.id,true);
+ f.advance(30000);
+ const login=delayCommand(a,'ssh');
+ a.overview();
+ assert.deepEqual(a.view().hosts.map(h=>h.sample),[first.sample,second.sample]);
+ login.resume();
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.equal(f.calls.filter(tool=>tool==='ssh').length,4);
+ f.advance(44999);assert(a.view().hosts.every(h=>h.sample));
+ f.advance(1);assert(a.view().hosts.every(h=>h.sample===null));
+ await a.read(second.id);
+ f.advance(8000);f.deny();
+ await assert.rejects(a.read(second.id),/ssh_auth/);
+ assert.equal(a.view().hosts[1].sample,null);
+});
+
+// Deliberately complete a command even after abort, as a queued child exit can.
+function delayCommand(a,tool){
+ const exec=a.exec;let resume,signal;
+ const wait=new Promise(resolve=>{resume=resolve});
+ a.exec=async(...args)=>{
+  if(!signal&&args[0]===tool){signal=args[4];await wait}
+  return exec(...args);
+ };
+ return {resume,get signal(){return signal}};
+}
+test('selected key survives ticket expiry and failed login; success consumes this selection and all its tickets',async t=>{
+ const f=fixture(t),{a}=f,{keyRef}=await a.chooseKey();f.advance(86400000);
+ const old=await f.inspect(keyRef);f.advance(300000);
+ await assert.rejects(a.connect(old.ticket),/ssh_expired/);assert(!f.calls.includes('ssh'));
+ const attempt=await f.inspect(keyRef);f.deny();await assert.rejects(a.connect(attempt.ticket),/ssh_auth/);
+ await assert.rejects(a.connect(attempt.ticket),/ssh_expired/);assert(!fs.existsSync(a.file));f.deny(false);
+ const sibling=await f.inspect(keyRef),last=await f.inspect(keyRef);f.advance(299999);
+ await a.connect(last.ticket);await assert.rejects(f.inspect(keyRef),/ssh_expired/);
+ for(const {ticket} of [last,sibling])await assert.rejects(a.connect(ticket),/ssh_expired/);
+ const profile=JSON.parse(fs.readFileSync(a.file,'utf8')).hosts[0];
+ assert.deepEqual(Object.keys(profile).sort(),['host','id','identity','key','port','user']);
+ assert.equal(a.releaseKey(keyRef),true);
+});
+test('release revokes only the specified selection, including every ticket for it',async t=>{
+ const f=fixture(t),{a}=f,one=(await a.chooseKey()).keyRef,two=(await a.chooseKey()).keyRef;
+ const tickets=[await f.inspect(one),await f.inspect(one)],keep=await f.inspect(two);
+ assert(a.releaseKey(one));assert(a.releaseKey(one));
+ for(const {ticket} of tickets)await assert.rejects(a.connect(ticket),/ssh_expired/);
+ await assert.rejects(f.inspect(one),/ssh_expired/);assert(!f.calls.includes('ssh'));
+ await a.connect(keep.ticket);assert.equal(a.view().hosts.length,1);
+});
+test('preload forwards only the selected reference on the dedicated release channel',async t=>{
+ const f=fixture(t),{keyRef}=await f.a.chooseKey(),{ticket}=await f.inspect(keyRef);
+ let api;const calls=[];
+ const electron={contextBridge:{exposeInMainWorld(name,value){assert.equal(name,'notchCandidate');api=value}},
+  ipcRenderer:{async invoke(channel,...args){calls.push([channel,...args]);return {ok:true,result:f.a.releaseKey(...args)}}}};
+ require('node:vm').runInNewContext(fs.readFileSync(require.resolve('../ui/app/candidate-preload.cjs'),'utf8'),{
+  require(name){assert.equal(name,'electron');return electron}
+ });
+ assert.deepEqual(await api.sshStatus.releaseKey(keyRef,'ignored'),{ok:true,result:true});
+ assert.deepEqual(calls,[['candidate:ssh-release-key',keyRef]]);await assert.rejects(f.a.connect(ticket),/ssh_expired/);
+});
+test('selection limit refuses a new reference without evicting the original',async t=>{
+ const f=fixture(t),{a}=f,refs=[];
+ for(let i=0;i<8;i++)refs.push((await a.chooseKey()).keyRef);
+ await assert.rejects(a.chooseKey(),/ssh_limit/);await f.inspect(refs[0]);
+ a.releaseKey(refs[1]);assert.ok((await a.chooseKey()).keyRef);
+});
+test('closing during the picker does not create a reference or open another picker',async t=>{
+ const {a,file}=fixture(t);let finish,calls=0;
+ a.choose=()=>{calls++;return new Promise(r=>{finish=r})};
+ const picking=a.chooseKey();a.close();finish(file);await assert.rejects(picking,/ssh_missing/);
+ await assert.rejects(a.chooseKey(),/ssh_missing/);assert.equal(calls,1);assert.equal(a.keys.size,0);
+});
+for(const stop of ['release','close'])test(stop+' invalidates outstanding scans and logins before their late replies',async t=>{
+ const f=fixture(t),{a}=f,{keyRef}=await a.chooseKey(),{ticket}=await f.inspect(keyRef);
+ const scan=delayCommand(a,'ssh-keyscan'),login=delayCommand(a,'ssh');
+ const inspecting=f.inspect(keyRef),connecting=a.connect(ticket);
+ await assert.rejects(a.connect(ticket),/ssh_expired/);
+ if(stop==='release')a.releaseKey(keyRef);else a.close();
+ assert(scan.signal.aborted&&login.signal.aborted);scan.resume();login.resume();
+ const error=stop==='release'?/ssh_expired/:/ssh_missing/;
+ await Promise.all([assert.rejects(inspecting,error),assert.rejects(connecting,error)]);
+ assert.equal(a.tickets.size,0);assert.equal(a.cache.size,0);assert(!fs.existsSync(a.file));
+});
+test('successful save prevents a concurrent inspect from issuing a new ticket',async t=>{
+ const f=fixture(t),{a}=f,{keyRef}=await a.chooseKey(),{ticket}=await f.inspect(keyRef);
+ const scan=delayCommand(a,'ssh-keyscan'),late=f.inspect(keyRef);await a.connect(ticket);
+ assert(scan.signal.aborted);scan.resume();await assert.rejects(late,/ssh_expired/);
+ assert.equal(a.tickets.size,0);assert.equal(a.view().hosts.length,1);
+});
+test('failed save keeps the selection available but requires new consent',async t=>{
+ const f=fixture(t),{a}=f,{keyRef}=await a.chooseKey(),first=await f.inspect(keyRef),save=a.save;
+ a.save=()=>{throw Error('ssh_storage')};await assert.rejects(a.connect(first.ticket),/ssh_storage/);
+ await assert.rejects(a.connect(first.ticket),/ssh_expired/);assert.equal(a.cache.size,0);
+ a.save=save;await a.connect((await f.inspect(keyRef)).ticket);
+});
+test('a pending reconnect cannot recreate a removed login',async t=>{
+ const f=fixture(t),{a}=f,{id}=await a.connect((await f.inspect()).ticket);
+ const {keyRef}=await a.chooseKey(),{ticket}=await f.inspect(keyRef),login=delayCommand(a,'ssh');
+ const connecting=a.connect(ticket);a.remove(id);login.resume();await assert.rejects(connecting,/ssh_missing/);
+ assert.deepEqual(a.view().hosts,[]);assert.equal(a.cache.size,0);await f.inspect(keyRef);
+});
+test('a late read cannot overwrite a newly saved sample for the same login',async t=>{
+ const f=fixture(t),{a}=f,{id}=await a.connect((await f.inspect()).ticket);
+ f.advance(7000);const login=delayCommand(a,'ssh'),old=a.read(id);
+ const fresh=await a.connect((await f.inspect()).ticket);assert.equal(fresh.id,id);
+ assert(login.signal.aborted);login.resume();await assert.rejects(old,/ssh_missing/);
+ assert.equal(await a.read(id),fresh.sample);
+});

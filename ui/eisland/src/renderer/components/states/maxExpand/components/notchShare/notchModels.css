@@ -1,0 +1,78 @@
+.notch-model-settings { min-width: 0; }
+.notch-model-heading,.notch-model-profile,.notch-model-actions { display: flex; align-items: center; gap: 8px; }
+.notch-model-heading { justify-content: space-between; }
+.notch-model-profile { padding: 9px 0; flex-wrap: wrap; border-top: 1px solid #ffffff22; }
+.notch-model-profile > div { flex: 1; min-width: 110px; }
+.notch-model-profile small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .75; }
+.notch-model-profile > span { font-size: 11px; opacity: .8; }
+.notch-model-options-list { display: grid; max-height: 120px; overflow: auto; margin-block: 4px; scrollbar-width: none; }
+.notch-model-options-list label { display: flex; align-items: center; gap: 7px; padding: 3px 0; overflow-wrap: anywhere; }
+.notch-model-actions { flex-wrap: wrap; }
+.notch-model-status { margin: 0 0 6px; overflow-wrap: anywhere; }
+.notch-model-select { max-width: min(230px, 38vw); min-width: 80px; width: auto; color-scheme: dark; }
+.notch-model-select + .max-expand-chat-clear { white-space: nowrap; }
+.notch-chat-model-card.max-expand-chat-model-card-wrap {
+  display:flex;
+  top:auto;
+  bottom:52px;
+  width:min(290px, calc(100% - 16px));
+  max-height:min(244px, calc(100% - 60px));
+  border-radius:10px;
+}
+.notch-chat-model-card .max-expand-chat-model-card { height:auto; background:#3e354f; }
+[data-theme='light'] .notch-chat-model-card .max-expand-chat-model-card { background:#eee8f4; }
+.notch-chat-model-list fieldset { display:grid; gap:3px; min-width:0; margin:0 0 8px; padding:0; border:0; }
+.notch-chat-model-list legend { margin-bottom:5px; opacity:.78; font-size:11px; }
+.notch-chat-model-list button { text-align:start; overflow-wrap:anywhere; min-height:24px; padding-inline:7px; border-radius:5px; }
+.notch-chat-model-list button:hover { background:#ffffff16; }
+.notch-chat-model-list button[aria-pressed=true] { background:#ffffff23; }
+.notch-chat-model-advanced > summary { cursor:pointer; font-size:12px; opacity:.78; margin-bottom:8px; }
+.notch-model-settings select { color-scheme: dark; }
+.notch-provider-picker { display:grid; gap:10px; }
+.notch-saved-profiles { padding-block:6px; }
+.notch-saved-profiles summary { cursor:pointer; font-size:12px; }
+.notch-saved-profiles summary small { margin-left:4px; opacity:.72; }
+.notch-model-connection-fields, .notch-model-credential-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.notch-model-connection-fields > label, .notch-model-credential-fields > * { min-width:0; }
+.notch-model-credential-fields .settings-field-input { width:100%; }
+.notch-model-catalog { display:grid; align-content:start; gap:5px; }
+.notch-account-models { width:100%; }
+.notch-provider-layout { display:grid; grid-template-columns:minmax(74px, 24%) minmax(0, 1fr); gap:10px; }
+.notch-provider-categories { display:flex; flex-direction:column; gap:3px; align-self:start; }
+.notch-provider-categories button { display:flex; justify-content:space-between; gap:4px; text-align:left; }
+.notch-provider-card, .notch-provider-categories button {
+  color:inherit; background:#ffffff09; border:1px solid #ffffff15; border-radius:9px;
+  cursor:pointer; padding:7px 8px; min-width:0;
+}
+.notch-provider-categories button[aria-pressed=true], .notch-provider-card:hover,
+.notch-provider-categories button:hover { background:#ffffff20; }
+.notch-provider-card:focus-visible, .notch-provider-categories button:focus-visible { outline:2px solid currentColor; }
+.notch-provider-categories small { opacity:.72; }
+.notch-provider-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.notch-provider-results h3 { font-size:11px; opacity:.82; font-weight:600; margin:10px 0 6px; }
+.notch-provider-card { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:3px; }
+.notch-provider-card strong, .notch-provider-card small {
+  max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.notch-provider-card strong { font-size:12px; }
+.notch-provider-card small { font-size:11px; opacity:.72; }
+.notch-provider-versions { display:grid; gap:6px; min-width:0; }
+.notch-provider-more { margin-top:5px; }
+.notch-provider-back { align-self:start; }
+.notch-account-panel { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.notch-account-panel small { width:100%; opacity:.82; }
+[data-focused-assistant] .max-expand-settings-sidebar { display:flex; flex-direction:column; }
+.notch-chat-quota { display:flex; justify-content:center; gap:10px; margin-top:auto; padding:10px 0 7px; }
+.notch-chat-quota-item { display:grid; justify-items:center; gap:4px; min-width:0; }
+.notch-chat-quota-ring {
+  display:grid; place-items:center; border-radius:50%; width:36px; height:36px; padding:2px;
+  background:conic-gradient(#b5a9e8 var(--quota-fill), #ffffff24 0);
+}
+.notch-chat-quota-ring span {
+  display:grid; place-items:center; border-radius:50%; width:100%; height:100%;
+  background:#3c3655; font-size:11px; font-variant-numeric:tabular-nums;
+}
+.notch-chat-quota-item small { opacity:.8; font-size:10px; white-space:nowrap; }
+@container (max-width: 360px) {
+  .notch-provider-grid, .notch-model-connection-fields, .notch-model-credential-fields { grid-template-columns:minmax(0,1fr); }
+}

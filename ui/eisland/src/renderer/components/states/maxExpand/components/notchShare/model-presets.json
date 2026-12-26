@@ -1,0 +1,3260 @@
+[
+  {
+    "name": "OpenAI",
+    "protocol": "responses",
+    "url": "https://api.openai.com/v1",
+    "group": "official"
+  },
+  {
+    "name": "OpenAI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.openai.com/v1",
+    "group": "official"
+  },
+  {
+    "name": "Anthropic · Claude",
+    "protocol": "anthropic",
+    "url": "https://api.anthropic.com/v1",
+    "group": "official"
+  },
+  {
+    "name": "Google · Gemini",
+    "protocol": "gemini",
+    "url": "https://generativelanguage.googleapis.com/v1beta",
+    "group": "official"
+  },
+  {
+    "name": "DeepSeek",
+    "protocol": "chat",
+    "url": "https://api.deepseek.com/v1",
+    "group": "official"
+  },
+  {
+    "name": "xAI · Grok",
+    "protocol": "chat",
+    "url": "https://api.x.ai/v1",
+    "group": "official"
+  },
+  {
+    "name": "Kimi Code（中国大陆）",
+    "protocol": "chat",
+    "url": "https://api.kimi.com/coding/v1",
+    "group": "official"
+  },
+  {
+    "name": "Kimi Code（国际）",
+    "protocol": "chat",
+    "url": "https://api.kimi.ai/coding/v1",
+    "group": "official"
+  },
+  {
+    "name": "Kimi 开放平台（中国大陆）",
+    "protocol": "chat",
+    "url": "https://api.moonshot.cn/v1",
+    "group": "official"
+  },
+  {
+    "name": "Kimi 开放平台（国际）",
+    "protocol": "chat",
+    "url": "https://api.moonshot.ai/v1",
+    "group": "official"
+  },
+  {
+    "name": "硅基流动（中国）",
+    "protocol": "chat",
+    "url": "https://api.siliconflow.cn/v1",
+    "group": "official"
+  },
+  {
+    "name": "SiliconFlow（国际）",
+    "protocol": "chat",
+    "url": "https://api.siliconflow.com/v1",
+    "group": "official"
+  },
+  {
+    "name": "Qwen · 阿里云百炼",
+    "protocol": "chat",
+    "url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "group": "official"
+  },
+  {
+    "name": "Qwen · Alibaba Cloud（国际）",
+    "protocol": "chat",
+    "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "group": "official"
+  },
+  {
+    "name": "智谱 GLM",
+    "protocol": "chat",
+    "url": "https://open.bigmodel.cn/api/paas/v4",
+    "group": "official"
+  },
+  {
+    "name": "Z.ai · GLM",
+    "protocol": "chat",
+    "url": "https://api.z.ai/api/paas/v4",
+    "group": "official"
+  },
+  {
+    "name": "MiniMax（中国）",
+    "protocol": "chat",
+    "url": "https://api.minimax.cn/v1",
+    "group": "official"
+  },
+  {
+    "name": "MiniMax（国际）",
+    "protocol": "chat",
+    "url": "https://api.minimax.io/v1",
+    "group": "official"
+  },
+  {
+    "name": "OpenRouter",
+    "protocol": "chat",
+    "url": "https://openrouter.ai/api/v1",
+    "group": "official"
+  },
+  {
+    "name": "Groq",
+    "protocol": "chat",
+    "url": "https://api.groq.com/openai/v1",
+    "group": "official"
+  },
+  {
+    "name": "Mistral",
+    "protocol": "chat",
+    "url": "https://api.mistral.ai/v1",
+    "group": "official"
+  },
+  {
+    "name": "NVIDIA NIM",
+    "protocol": "chat",
+    "url": "https://integrate.api.nvidia.com/v1",
+    "group": "official"
+  },
+  {
+    "name": "Together AI",
+    "protocol": "chat",
+    "url": "https://api.together.xyz/v1",
+    "group": "official"
+  },
+  {
+    "name": "DeepInfra",
+    "protocol": "chat",
+    "url": "https://api.deepinfra.com/v1/openai",
+    "group": "official"
+  },
+  {
+    "name": "火山引擎 · 方舟",
+    "protocol": "chat",
+    "url": "https://ark.cn-beijing.volces.com/api/v3",
+    "group": "official"
+  },
+  {
+    "name": "Ollama · Chat Completions · 127.0.0.1:11434",
+    "protocol": "chat",
+    "url": "http://127.0.0.1:11434/v1",
+    "group": "local"
+  },
+  {
+    "name": "LM Studio · Chat Completions · 127.0.0.1:1234",
+    "protocol": "chat",
+    "url": "http://127.0.0.1:1234/v1",
+    "group": "local"
+  },
+  {
+    "name": "vLLM · Chat Completions · 127.0.0.1:8000",
+    "protocol": "chat",
+    "url": "http://127.0.0.1:8000/v1",
+    "group": "local"
+  },
+  {
+    "name": "llama.cpp · Chat Completions · 127.0.0.1:8080",
+    "protocol": "chat",
+    "url": "http://127.0.0.1:8080/v1",
+    "group": "local"
+  },
+  {
+    "name": "TokenPlus · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.tokenplus.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi For Coding · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.kimi.com/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi For Coding Global · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.kimi.ai/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PackyCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.packyapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APINebula · Chat Completions",
+    "protocol": "chat",
+    "url": "https://apinebula.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeMirror · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.aicodemirror.ai/api/claudecode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "hao.ai · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.hao.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StringAI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.string.ink/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FennoAI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.fenno.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunAPI · Messages · runapi.co",
+    "protocol": "anthropic",
+    "url": "https://runapi.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenModel · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.openmodel.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "GrooRoute Pro · Messages",
+    "protocol": "anthropic",
+    "url": "https://grooroute.pro/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BuyToken · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.buytoken.work/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFactory · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.tokenfactory.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FluxA Token Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.baiduqianfan.ai/v2/tokenplan/team",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.chat · Responses",
+    "protocol": "responses",
+    "url": "https://api.sudocode.chat/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.us · Responses",
+    "protocol": "responses",
+    "url": "https://sudocode.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIGoCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.aigocode.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Qiniu · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.qnaigc.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICoding · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.aicoding.inc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SubRouter · Chat Completions",
+    "protocol": "chat",
+    "url": "https://subrouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OspreyAI · Messages",
+    "protocol": "anthropic",
+    "url": "https://open.ospreyai.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Shengsuanyun · Messages",
+    "protocol": "anthropic",
+    "url": "https://router.shengsuanyun.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "88API · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.88api.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIKEY.FUN · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.apikey.fan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "9527CODE · Messages",
+    "protocol": "anthropic",
+    "url": "https://9527.codes/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Code0 · Chat Completions",
+    "protocol": "chat",
+    "url": "https://code0.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TeamoRouter · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.teamorouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TeamoRouter Claude",
+    "protocol": "anthropic",
+    "url": "https://api.teamorouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PPIO · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.ppio.com/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClaudeCN · Messages",
+    "protocol": "anthropic",
+    "url": "https://claudecn.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Agent Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Coding Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "group": "relay"
+  },
+  {
+    "name": "BytePlus · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ark.ap-southeast.bytepluses.com/api/coding/v3",
+    "group": "relay"
+  },
+  {
+    "name": "A6API · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.a6api.vip/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CCSub · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.ccsub.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SSSAiCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://node-hk.sssaicodeapi.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoleAPI · Messages",
+    "protocol": "anthropic",
+    "url": "https://soleapi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Micu · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.micuapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RightCode · Responses",
+    "protocol": "responses",
+    "url": "https://www.rightapi.ai/codex/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Cubence · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.cubence.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CrazyRouter · Messages",
+    "protocol": "anthropic",
+    "url": "https://cn.crazyrouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DMXAPI · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.dmxapi.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Modelflare · Responses",
+    "protocol": "responses",
+    "url": "https://modelflare.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens · Responses",
+    "protocol": "responses",
+    "url": "https://alltokens.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens SI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://alltokens.si/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIONE · Responses",
+    "protocol": "responses",
+    "url": "https://api.apione.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FastAIToken · Responses",
+    "protocol": "responses",
+    "url": "https://www.fastaitoken.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Amux · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.amux.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AtlasCloud · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.atlascloud.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Soshow · Messages",
+    "protocol": "anthropic",
+    "url": "https://maas.so-show.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM · Chat Completions",
+    "protocol": "chat",
+    "url": "https://open.bigmodel.cn/api/coding/paas/v4",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM en · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.z.ai/api/coding/paas/v4",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 · Chat Completions",
+    "protocol": "chat",
+    "url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Token Plan · Chat Completions · token-plan.maas.qianwenaiapi.com",
+    "protocol": "chat",
+    "url": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud For Coding · Messages",
+    "protocol": "anthropic",
+    "url": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud Token Plan · Chat Completions · token-plan.maas.qwencloudapi.com",
+    "protocol": "chat",
+    "url": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.stepfun.com/step_plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun en · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.stepfun.ai/step_plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ModelScope · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api-inference.modelscope.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StreamLake · Chat Completions",
+    "protocol": "chat",
+    "url": "https://wanqing.streamlakeapi.com/api/gateway/v1/endpoints",
+    "group": "relay"
+  },
+  {
+    "name": "StreamLake en · Chat Completions",
+    "protocol": "chat",
+    "url": "https://vanchin.streamlake.ai/api/gateway/v1/endpoints",
+    "group": "relay"
+  },
+  {
+    "name": "Longcat · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.longcat.chat/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XingChenAGI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api-maas.teleai.com.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BaiLing · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.ant-ling.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo · Chat Completions · api.xiaomimimo.com",
+    "protocol": "chat",
+    "url": "https://api.xiaomimimo.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo Token Plan (China) · Chat Completions",
+    "protocol": "chat",
+    "url": "https://token-plan-cn.xiaomimimo.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenCode Go · Chat Completions",
+    "protocol": "chat",
+    "url": "https://opencode.ai/zen/go/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AiHubMix · Messages",
+    "protocol": "anthropic",
+    "url": "https://aihubmix.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Genesis · Chat Completions",
+    "protocol": "chat",
+    "url": "https://token.moi.matrixorigin.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CherryIN · Messages",
+    "protocol": "anthropic",
+    "url": "https://open.cherryin.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenRouter · Messages",
+    "protocol": "anthropic",
+    "url": "https://openrouter.ai/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TheRouter · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.therouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baseten · Chat Completions",
+    "protocol": "chat",
+    "url": "https://inference.baseten.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Novita AI · Chat Completions · api.novita.ai",
+    "protocol": "chat",
+    "url": "https://api.novita.ai/openai",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama Cloud · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ollama.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama · Chat Completions",
+    "protocol": "chat",
+    "url": "http://localhost:11434/v1",
+    "group": "local"
+  },
+  {
+    "name": "LM Studio · Chat Completions",
+    "protocol": "chat",
+    "url": "http://localhost:1234/v1",
+    "group": "local"
+  },
+  {
+    "name": "vLLM · Chat Completions",
+    "protocol": "chat",
+    "url": "http://localhost:8000/v1",
+    "group": "local"
+  },
+  {
+    "name": "Vercel AI Gateway · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ai-gateway.vercel.sh/coding-agent/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Nebius Token Factory · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.tokenfactory.nebius.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClinePass",
+    "protocol": "chat",
+    "url": "https://api.cline.bot/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SambaNova · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.sambanova.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DigitalOcean · Chat Completions",
+    "protocol": "chat",
+    "url": "https://inference.do-ai.run/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Hugging Face · Chat Completions",
+    "protocol": "chat",
+    "url": "https://router.huggingface.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PIPELLM · Messages",
+    "protocol": "anthropic",
+    "url": "https://cc-api.pipellm.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeWith · Responses",
+    "protocol": "responses",
+    "url": "https://api.aicodewith.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "E-FlowCode · Responses",
+    "protocol": "responses",
+    "url": "https://e-flowcode.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AWS Bedrock · Chat Completions · bedrock-runtime.us-east-1.amazonaws.com",
+    "protocol": "chat",
+    "url": "https://bedrock-runtime.us-east-1.amazonaws.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.lkeap.cloud.tencent.com/plan/v3",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan (Intl) · Chat Completions",
+    "protocol": "chat",
+    "url": "https://tokenhub-intl.tencentcloudmaas.com/plan/v3",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan Enterprise Pro · Chat Completions",
+    "protocol": "chat",
+    "url": "https://tokenhub.tencentmaas.com/plan/v3",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent TokenHub",
+    "protocol": "chat",
+    "url": "https://tokenhub.tencentmaas.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent TokenHub (Intl)",
+    "protocol": "chat",
+    "url": "https://tokenhub-intl.tencentcloudmaas.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tu-zi · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.tu-zi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "模力方舟 · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.moark.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT · Messages",
+    "protocol": "anthropic",
+    "url": "https://ai.soruxgpt.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "IKunCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.ikuncode.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunToken · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.runtoken.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BotCF · Messages",
+    "protocol": "anthropic",
+    "url": "https://botcf.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "YYLX · Messages",
+    "protocol": "anthropic",
+    "url": "https://app.yylx.io/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFlux · Messages",
+    "protocol": "anthropic",
+    "url": "https://tokenflux.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "NekoCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://nekoapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIComing · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.aicoming.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PackyCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.packyapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeMirror · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.aicodemirror.ai/api/claudecode",
+    "group": "relay"
+  },
+  {
+    "name": "hao.ai · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.hao.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunAPI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://runapi.host/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenModel · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.openmodel.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "GrooRoute Pro · Chat Completions",
+    "protocol": "chat",
+    "url": "https://grooroute.pro/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BuyToken · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.buytoken.work/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.chat · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.sudocode.chat/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.us · Chat Completions",
+    "protocol": "chat",
+    "url": "https://sudocode.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIGoCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.aigocode.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICoding · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.aicoding.inc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OspreyAI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://open.ospreyai.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Shengsuanyun · Chat Completions",
+    "protocol": "chat",
+    "url": "https://router.shengsuanyun.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "88API · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.88api.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIKEY.FUN · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.apikey.fan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "9527CODE · Chat Completions",
+    "protocol": "chat",
+    "url": "https://9527.codes/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClaudeCN · Chat Completions",
+    "protocol": "chat",
+    "url": "https://claudecn.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SSSAiCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://node-hk.sssaicodeapi.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoleAPI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://soleapi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Micu · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.micuapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RightCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.rightapi.ai/codex/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Cubence · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.cubence.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CrazyRouter · Chat Completions",
+    "protocol": "chat",
+    "url": "https://cn.crazyrouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DMXAPI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.dmxapi.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XycAi · Chat Completions",
+    "protocol": "chat",
+    "url": "https://apicdn.xycai.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Modelflare · Chat Completions",
+    "protocol": "chat",
+    "url": "https://modelflare.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens · Chat Completions",
+    "protocol": "chat",
+    "url": "https://alltokens.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIONE · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.apione.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FastAIToken · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.fastaitoken.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tu-zi · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.tu-zi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Soshow · Chat Completions",
+    "protocol": "chat",
+    "url": "https://maas.so-show.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan Token Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://qianfan.baidubce.com/v2/tokenplan/personal",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Token Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud For Coding · Chat Completions · coding-intl.dashscope.aliyuncs.com",
+    "protocol": "chat",
+    "url": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud Token Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://token-plan.maas.qwencloudapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AiHubMix · Chat Completions",
+    "protocol": "chat",
+    "url": "https://aihubmix.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CherryIN · Chat Completions",
+    "protocol": "chat",
+    "url": "https://open.cherryin.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PIPELLM · Chat Completions",
+    "protocol": "chat",
+    "url": "https://cc-api.pipellm.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "E-FlowCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://e-flowcode.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "llama.cpp · Chat Completions",
+    "protocol": "chat",
+    "url": "http://127.0.0.1:9931/v1",
+    "group": "local"
+  },
+  {
+    "name": "JieKou AI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.jiekou.ai/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeWith · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.aicodewith.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT · Chat Completions",
+    "protocol": "chat",
+    "url": "https://ai.soruxgpt.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "IKunCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.ikuncode.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunToken · Chat Completions",
+    "protocol": "chat",
+    "url": "https://www.runtoken.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BotCF · Chat Completions",
+    "protocol": "chat",
+    "url": "https://botcf.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "YYLX · Chat Completions",
+    "protocol": "chat",
+    "url": "https://app.yylx.io/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFlux · Chat Completions",
+    "protocol": "chat",
+    "url": "https://tokenflux.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "NekoCode · Chat Completions",
+    "protocol": "chat",
+    "url": "https://nekoapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIComing · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.aicoming.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunAPI · Messages",
+    "protocol": "anthropic",
+    "url": "https://runapi.host/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.modelverse.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare Coding Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://cp.compshare.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RightCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.rightapi.ai/claude/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Token Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud · Messages",
+    "protocol": "anthropic",
+    "url": "https://ap-southeast-1.maas.qwencloudapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud Token Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://token-plan.maas.qwencloudapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Fireworks AI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.fireworks.ai/inference/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AWS Bedrock · Chat Completions",
+    "protocol": "chat",
+    "url": "https://bedrock-runtime.us-west-2.amazonaws.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenPlus · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.tokenplus.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.moonshot.cn/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi Global · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.moonshot.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi For Coding · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.kimi.com/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi For Coding Global · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.kimi.ai/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PackyCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.packyapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APINebula · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://apinebula.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeMirror · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.aicodemirror.ai/api/claudecode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PatewayAI · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.pateway.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Modelflare · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://modelflare.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "hao.ai · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.hao.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StringAI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.string.ink/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FennoAI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.fenno.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunAPI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://runapi.host/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenModel · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.openmodel.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "GrooRoute Pro · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://grooroute.pro/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BuyToken · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.buytoken.work/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFactory · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.tokenfactory.cn/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FluxA Token Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.baiduqianfan.ai/anthropic/tokenplan/team/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.chat · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.sudocode.chat/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.us · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://sudocode.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIGoCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.aigocode.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Qiniu · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.qnaigc.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICoding · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.aicoding.inc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SubRouter · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://subrouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OspreyAI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://open.ospreyai.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Shengsuanyun · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://router.shengsuanyun.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "88API · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.88api.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIKEY.FUN · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.apikey.fan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "9527CODE · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://9527.codes/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClaudeAPI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://gw.apito.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Code0 · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://code0.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TeamoRouter · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.teamorouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PPIO · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.ppio.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClaudeCN · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://claudecn.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Agent Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ark.cn-beijing.volces.com/api/plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Coding Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ark.cn-beijing.volces.com/api/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BytePlus · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ark.ap-southeast.bytepluses.com/api/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Volcengine Doubao · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ark.cn-beijing.volces.com/api/compatible/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SiliconFlow · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.siliconflow.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SiliconFlow en · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.siliconflow.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "A6API · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.a6api.vip/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.modelverse.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare Coding Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://cp.compshare.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CCSub · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.ccsub.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SSSAiCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://node-hk.sssaicodeapi.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoleAPI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://soleapi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Micu · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.micuapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RightCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.rightapi.ai/claude/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Cubence · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.cubence.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CrazyRouter · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://cn.crazyrouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DMXAPI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.dmxapi.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XycAi · Messages",
+    "protocol": "anthropic",
+    "url": "https://apicdn.xycai.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://alltokens.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens SI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://alltokens.si/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIONE · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.apione.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FastAIToken · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.fastaitoken.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Amux · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.amux.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AtlasCloud · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.atlascloud.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Soshow · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://maas.so-show.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DeepSeek · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.deepseek.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenCode Go · Messages · opencode.ai",
+    "protocol": "anthropic",
+    "url": "https://opencode.ai/zen/go/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenCode Zen · Messages",
+    "protocol": "anthropic",
+    "url": "https://opencode.ai/zen/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.lkeap.cloud.tencent.com/plan/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan (Intl) · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://tokenhub-intl.tencentcloudmaas.com/plan/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan Enterprise Pro · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://tokenhub.tencentmaas.com/plan/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://open.bigmodel.cn/api/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM en · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.z.ai/api/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan Coding Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://qianfan.baidubce.com/anthropic/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan Token Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://qianfan.baidubce.com/anthropic/tokenplan/personal/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Astron MaaS",
+    "protocol": "anthropic-bearer",
+    "url": "https://maas-api.cn-huabei-1.xf-yun.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Astron Coding Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://maas-coding-api.cn-huabei-1.xf-yun.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://maas.qianwenaiapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Coding Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://coding.dashscope.aliyuncs.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Token Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ap-southeast-1.maas.qwencloudapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud For Coding · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud Token Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://token-plan.maas.qwencloudapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.stepfun.com/step_plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun en · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.stepfun.ai/step_plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ModelScope · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api-inference.modelscope.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StreamLake · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://wanqing.streamlakeapi.com/api/gateway/v1/endpoints/kat-coder-pro-v2.5/claude-code-proxy/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StreamLake en · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://vanchin.streamlake.ai/api/gateway/v1/endpoints/kat-coder-pro-v2.5/claude-code-proxy/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Longcat · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.longcat.chat/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XingChenAGI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api-maas.teleai.com.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.minimax.cn/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax en · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.minimax.io/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BaiLing · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.ant-ling.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CherryIN · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://open.cherryin.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RelaxyCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.relaxycode.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "E-FlowCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://e-flowcode.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenRouter · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://openrouter.ai/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TheRouter · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.therouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baseten · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://inference.baseten.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Novita AI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.novita.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama Cloud · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ollama.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "http://localhost:11434/v1",
+    "group": "local"
+  },
+  {
+    "name": "LM Studio · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "http://localhost:1234/v1",
+    "group": "local"
+  },
+  {
+    "name": "llama.cpp · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "http://127.0.0.1:9931/v1",
+    "group": "local"
+  },
+  {
+    "name": "vLLM · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "http://localhost:8000/v1",
+    "group": "local"
+  },
+  {
+    "name": "DeepInfra · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.deepinfra.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Vercel AI Gateway · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ai-gateway.vercel.sh/claude-code/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SambaNova · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.sambanova.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DigitalOcean · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://inference.do-ai.run/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Hugging Face · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://router.huggingface.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Fireworks AI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.fireworks.ai/inference/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PIPELLM · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://cc-api.pipellm.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.xiaomimimo.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo Token Plan (China) · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://token-plan-cn.xiaomimimo.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "JieKou AI · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.jiekou.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeWith · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.aicodewith.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Command Code · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.commandcode.ai/provider",
+    "group": "relay"
+  },
+  {
+    "name": "模力方舟 · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://moark.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://ai.soruxgpt.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT Coding Plan · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://app.soruxgpt.com/api/cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "IKunCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.ikuncode.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunToken · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://www.runtoken.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BotCF · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://botcf.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "YYLX · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://app.yylx.io/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFlux · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://tokenflux.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "NekoCode · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://nekoapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIComing · Messages · Bearer",
+    "protocol": "anthropic-bearer",
+    "url": "https://api.aicoming.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi · Responses",
+    "protocol": "responses",
+    "url": "https://api.moonshot.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi Global · Responses",
+    "protocol": "responses",
+    "url": "https://api.moonshot.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi For Coding · Responses",
+    "protocol": "responses",
+    "url": "https://api.kimi.com/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi For Coding Global · Responses",
+    "protocol": "responses",
+    "url": "https://api.kimi.ai/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PackyCode · Responses",
+    "protocol": "responses",
+    "url": "https://www.packyapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APINebula · Responses",
+    "protocol": "responses",
+    "url": "https://apinebula.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeMirror · Responses",
+    "protocol": "responses",
+    "url": "https://api.aicodemirror.ai/api/codex/backend-api/codex",
+    "group": "relay"
+  },
+  {
+    "name": "PatewayAI · Responses",
+    "protocol": "responses",
+    "url": "https://api.pateway.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "hao.ai · Responses",
+    "protocol": "responses",
+    "url": "https://api.hao.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StringAI · Responses",
+    "protocol": "responses",
+    "url": "https://www.string.ink/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FennoAI · Responses",
+    "protocol": "responses",
+    "url": "https://api.fenno.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunAPI · Responses",
+    "protocol": "responses",
+    "url": "https://runapi.host/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenModel · Responses",
+    "protocol": "responses",
+    "url": "https://api.openmodel.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "GrooRoute Pro · Responses",
+    "protocol": "responses",
+    "url": "https://grooroute.pro/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BuyToken · Responses",
+    "protocol": "responses",
+    "url": "https://api.buytoken.work/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFactory · Responses",
+    "protocol": "responses",
+    "url": "https://api.tokenfactory.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIGoCode · Responses",
+    "protocol": "responses",
+    "url": "https://api.aigocode.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Qiniu · Responses",
+    "protocol": "responses",
+    "url": "https://api.qnaigc.com/bypass/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICoding · Responses",
+    "protocol": "responses",
+    "url": "https://api.aicoding.inc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SubRouter · Responses",
+    "protocol": "responses",
+    "url": "https://subrouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OspreyAI · Responses",
+    "protocol": "responses",
+    "url": "https://open.ospreyai.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Shengsuanyun · Responses",
+    "protocol": "responses",
+    "url": "https://router.shengsuanyun.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "88API · Responses",
+    "protocol": "responses",
+    "url": "https://api.88api.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIKEY.FUN · Responses",
+    "protocol": "responses",
+    "url": "https://api.apikey.fan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "9527CODE · Responses",
+    "protocol": "responses",
+    "url": "https://9527.codes/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Code0 · Responses",
+    "protocol": "responses",
+    "url": "https://code0.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TeamoRouter · Responses",
+    "protocol": "responses",
+    "url": "https://api.teamorouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClaudeCN · Responses",
+    "protocol": "responses",
+    "url": "https://claudecn.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Agent Plan · Responses",
+    "protocol": "responses",
+    "url": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Coding Plan · Responses",
+    "protocol": "responses",
+    "url": "https://ark.cn-beijing.volces.com/api/coding/v3",
+    "group": "relay"
+  },
+  {
+    "name": "BytePlus · Responses",
+    "protocol": "responses",
+    "url": "https://ark.ap-southeast.bytepluses.com/api/coding/v3",
+    "group": "relay"
+  },
+  {
+    "name": "Volcengine Doubao · Responses",
+    "protocol": "responses",
+    "url": "https://ark.cn-beijing.volces.com/api/v3",
+    "group": "relay"
+  },
+  {
+    "name": "A6API · Responses",
+    "protocol": "responses",
+    "url": "https://api.a6api.vip/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare · Responses",
+    "protocol": "responses",
+    "url": "https://api.modelverse.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare Coding Plan · Responses",
+    "protocol": "responses",
+    "url": "https://cp.compshare.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CCSub · Responses",
+    "protocol": "responses",
+    "url": "https://www.ccsub.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SSSAiCode · Responses",
+    "protocol": "responses",
+    "url": "https://node-hk.sssaicodeapi.com/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoleAPI · Responses",
+    "protocol": "responses",
+    "url": "https://soleapi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Micu · Responses",
+    "protocol": "responses",
+    "url": "https://www.micuapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Cubence · Responses",
+    "protocol": "responses",
+    "url": "https://api.cubence.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CrazyRouter · Responses",
+    "protocol": "responses",
+    "url": "https://cn.crazyrouter.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DMXAPI · Responses",
+    "protocol": "responses",
+    "url": "https://www.dmxapi.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XycAi · Responses",
+    "protocol": "responses",
+    "url": "https://apicdn.xycai.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens SI · Responses",
+    "protocol": "responses",
+    "url": "https://alltokens.si/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tu-zi · Responses",
+    "protocol": "responses",
+    "url": "https://api.tu-zi.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Amux · Responses",
+    "protocol": "responses",
+    "url": "https://api.amux.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Soshow · Responses",
+    "protocol": "responses",
+    "url": "https://maas.so-show.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Gemini",
+    "protocol": "chat",
+    "url": "https://generativelanguage.googleapis.com/v1beta/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DeepSeek · Responses",
+    "protocol": "responses",
+    "url": "https://api.deepseek.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM · Responses",
+    "protocol": "responses",
+    "url": "https://open.bigmodel.cn/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM en · Responses",
+    "protocol": "responses",
+    "url": "https://api.z.ai/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan",
+    "protocol": "responses",
+    "url": "https://qianfan.baidubce.com/v2",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan Coding Plan · Chat Completions",
+    "protocol": "chat",
+    "url": "https://qianfan.baidubce.com/v2/coding",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 · Responses",
+    "protocol": "responses",
+    "url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Token Plan · Responses",
+    "protocol": "responses",
+    "url": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud · Responses",
+    "protocol": "responses",
+    "url": "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud For Coding · Chat Completions",
+    "protocol": "chat",
+    "url": "https://coding-intl.dashscope.aliyuncs.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "QwenCloud Token Plan · Responses",
+    "protocol": "responses",
+    "url": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Hunyuan",
+    "protocol": "responses",
+    "url": "https://tokenhub.tencentmaas.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun API",
+    "protocol": "responses",
+    "url": "https://api.stepfun.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun API en",
+    "protocol": "responses",
+    "url": "https://api.stepfun.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StreamLake · Responses",
+    "protocol": "responses",
+    "url": "https://wanqing.streamlakeapi.com/api/gateway/v1/endpoints",
+    "group": "relay"
+  },
+  {
+    "name": "StreamLake en · Responses",
+    "protocol": "responses",
+    "url": "https://vanchin.streamlake.ai/api/gateway/v1/endpoints",
+    "group": "relay"
+  },
+  {
+    "name": "Longcat · Responses",
+    "protocol": "responses",
+    "url": "https://api.longcat.chat/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XingChenAGI · Responses",
+    "protocol": "responses",
+    "url": "https://api-maas.teleai.com.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax · Responses",
+    "protocol": "responses",
+    "url": "https://api.minimax.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax en · Responses",
+    "protocol": "responses",
+    "url": "https://api.minimax.io/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Astron Coding Plan · Responses",
+    "protocol": "responses",
+    "url": "https://maas-coding-api.cn-huabei-1.xf-yun.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo · Responses",
+    "protocol": "responses",
+    "url": "https://api.xiaomimimo.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo Token Plan (China) · Responses",
+    "protocol": "responses",
+    "url": "https://token-plan-cn.xiaomimimo.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Novita AI · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.novita.ai/openai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "xAI (Grok)",
+    "protocol": "responses",
+    "url": "https://api.x.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama Cloud · Responses",
+    "protocol": "responses",
+    "url": "https://ollama.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama · Responses",
+    "protocol": "responses",
+    "url": "http://localhost:11434/v1",
+    "group": "local"
+  },
+  {
+    "name": "LM Studio · Responses",
+    "protocol": "responses",
+    "url": "http://localhost:1234/v1",
+    "group": "local"
+  },
+  {
+    "name": "llama.cpp · Responses",
+    "protocol": "responses",
+    "url": "http://127.0.0.1:9931/v1",
+    "group": "local"
+  },
+  {
+    "name": "vLLM · Responses",
+    "protocol": "responses",
+    "url": "http://localhost:8000/v1",
+    "group": "local"
+  },
+  {
+    "name": "DeepInfra · Responses",
+    "protocol": "responses",
+    "url": "https://api.deepinfra.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Vercel AI Gateway · Responses",
+    "protocol": "responses",
+    "url": "https://ai-gateway.vercel.sh/codex/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Nebius Token Factory · Responses",
+    "protocol": "responses",
+    "url": "https://api.tokenfactory.nebius.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SambaNova · Responses",
+    "protocol": "responses",
+    "url": "https://api.sambanova.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DigitalOcean · Responses",
+    "protocol": "responses",
+    "url": "https://inference.do-ai.run/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Fireworks AI · Responses",
+    "protocol": "responses",
+    "url": "https://api.fireworks.ai/inference/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenCode Zen · Responses",
+    "protocol": "responses",
+    "url": "https://opencode.ai/zen/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AiHubMix · Responses",
+    "protocol": "responses",
+    "url": "https://aihubmix.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Genesis · Responses",
+    "protocol": "responses",
+    "url": "https://token.moi.matrixorigin.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CherryIN · Responses",
+    "protocol": "responses",
+    "url": "https://open.cherryin.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RelaxyCode · Responses",
+    "protocol": "responses",
+    "url": "https://www.relaxycode.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PIPELLM · Responses",
+    "protocol": "responses",
+    "url": "https://cc-api.pipellm.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenRouter · Responses",
+    "protocol": "responses",
+    "url": "https://openrouter.ai/api/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TheRouter · Responses",
+    "protocol": "responses",
+    "url": "https://api.therouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Command Code · Responses",
+    "protocol": "responses",
+    "url": "https://api.commandcode.ai/provider/v1",
+    "group": "relay"
+  },
+  {
+    "name": "模力方舟 · Responses",
+    "protocol": "responses",
+    "url": "https://moark.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT · Responses",
+    "protocol": "responses",
+    "url": "https://ai.soruxgpt.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT Coding Plan · Responses",
+    "protocol": "responses",
+    "url": "https://app.soruxgpt.com/api/codex",
+    "group": "relay"
+  },
+  {
+    "name": "IKunCode · Responses",
+    "protocol": "responses",
+    "url": "https://api.ikuncode.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RunToken · Responses",
+    "protocol": "responses",
+    "url": "https://www.runtoken.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BotCF · Responses",
+    "protocol": "responses",
+    "url": "https://botcf.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "YYLX · Responses",
+    "protocol": "responses",
+    "url": "https://app.yylx.io/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFlux · Responses",
+    "protocol": "responses",
+    "url": "https://tokenflux.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "NekoCode · Responses",
+    "protocol": "responses",
+    "url": "https://nekoapi.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AIComing · Responses",
+    "protocol": "responses",
+    "url": "https://api.aicoming.top/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PackyCode · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.packyapi.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "APINebula · Gemini",
+    "protocol": "gemini",
+    "url": "https://apinebula.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeMirror · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.aicodemirror.ai/api/gemini/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "PatewayAI · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.pateway.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "hao.ai · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.hao.ai/gemini/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "StringAI · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.string.ink/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "FennoAI · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.fenno.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "RunAPI · Gemini",
+    "protocol": "gemini",
+    "url": "https://runapi.host/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "OpenModel · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.openmodel.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "GrooRoute Pro · Gemini",
+    "protocol": "gemini",
+    "url": "https://grooroute.pro/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "BuyToken · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.buytoken.work/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Shengsuanyun · Gemini",
+    "protocol": "gemini",
+    "url": "https://router.shengsuanyun.com/api/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.chat · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.sudocode.chat/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.us · Gemini",
+    "protocol": "gemini",
+    "url": "https://sudocode.us/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AIGoCode · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.aigocode.dev/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Qiniu · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.qnaigc.com/bypass/vertex/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AICoding · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.aicoding.inc/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "SubRouter · Gemini",
+    "protocol": "gemini",
+    "url": "https://subrouter.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "OspreyAI · Gemini",
+    "protocol": "gemini",
+    "url": "https://open.ospreyai.cn/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "88API · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.88api.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "APIKEY.FUN · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.apikey.fan/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "9527CODE · Gemini",
+    "protocol": "gemini",
+    "url": "https://9527.codes/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "TeamoRouter · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.teamorouter.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Code0 · Gemini",
+    "protocol": "gemini",
+    "url": "https://code0.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "A6API · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.a6api.vip/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Compshare · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.modelverse.cn/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "CCSub · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.ccsub.net/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "SSSAiCode · Gemini",
+    "protocol": "gemini",
+    "url": "https://node-hk.sssaicodeapi.com/api/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "SoleAPI · Gemini",
+    "protocol": "gemini",
+    "url": "https://soleapi.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Micu · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.micuapi.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Cubence · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.cubence.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "CrazyRouter · Gemini",
+    "protocol": "gemini",
+    "url": "https://cn.crazyrouter.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "DMXAPI · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.dmxapi.cn/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "XycAi · Gemini",
+    "protocol": "gemini",
+    "url": "https://apicdn.xycai.us/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Modelflare · Gemini",
+    "protocol": "gemini",
+    "url": "https://modelflare.dev/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens · Gemini",
+    "protocol": "gemini",
+    "url": "https://alltokens.cc/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens SI · Gemini",
+    "protocol": "gemini",
+    "url": "https://alltokens.si/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "APIONE · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.apione.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "FastAIToken · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.fastaitoken.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Tu-zi · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.tu-zi.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "E-FlowCode · Gemini",
+    "protocol": "gemini",
+    "url": "https://e-flowcode.cc/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "CherryIN · Gemini",
+    "protocol": "gemini",
+    "url": "https://open.cherryin.net/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "OpenRouter · Gemini",
+    "protocol": "gemini",
+    "url": "https://openrouter.ai/api/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "TheRouter · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.therouter.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeWith · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.aicodewith.ai/gemini_cli/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "SoruxGPT · Gemini",
+    "protocol": "gemini",
+    "url": "https://ai.soruxgpt.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "IKunCode · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.ikuncode.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "RunToken · Gemini",
+    "protocol": "gemini",
+    "url": "https://www.runtoken.ai/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "YYLX · Gemini",
+    "protocol": "gemini",
+    "url": "https://app.yylx.io/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFlux · Gemini",
+    "protocol": "gemini",
+    "url": "https://tokenflux.com/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "AIComing · Gemini",
+    "protocol": "gemini",
+    "url": "https://api.aicoming.top/v1beta",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.moonshot.cn/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Kimi Global · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.moonshot.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APINebula · Messages",
+    "protocol": "anthropic",
+    "url": "https://apinebula.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Modelflare · Messages",
+    "protocol": "anthropic",
+    "url": "https://modelflare.dev/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StringAI · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.string.ink/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FennoAI · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.fenno.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TokenFactory · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.tokenfactory.cn/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FluxA Token Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.baiduqianfan.ai/anthropic/tokenplan/team/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.chat · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.sudocode.chat/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SudoCode.us · Messages",
+    "protocol": "anthropic",
+    "url": "https://sudocode.us/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Qiniu · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.qnaigc.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SubRouter · Messages",
+    "protocol": "anthropic",
+    "url": "https://subrouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ClaudeAPI · Messages",
+    "protocol": "anthropic",
+    "url": "https://gw.apito.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Code0 · Messages",
+    "protocol": "anthropic",
+    "url": "https://code0.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "PPIO · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.ppio.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Agent Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://ark.cn-beijing.volces.com/api/plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "火山 Coding Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://ark.cn-beijing.volces.com/api/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BytePlus · Messages",
+    "protocol": "anthropic",
+    "url": "https://ark.ap-southeast.bytepluses.com/api/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Volcengine Doubao · Messages",
+    "protocol": "anthropic",
+    "url": "https://ark.cn-beijing.volces.com/api/compatible/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SiliconFlow · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.siliconflow.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SiliconFlow en · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.siliconflow.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "A6API · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.a6api.vip/v1",
+    "group": "relay"
+  },
+  {
+    "name": "CCSub · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.ccsub.net/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens · Messages",
+    "protocol": "anthropic",
+    "url": "https://alltokens.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AllTokens SI · Messages",
+    "protocol": "anthropic",
+    "url": "https://alltokens.si/v1",
+    "group": "relay"
+  },
+  {
+    "name": "APIONE · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.apione.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "FastAIToken · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.fastaitoken.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Amux · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.amux.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AtlasCloud · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.atlascloud.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DeepSeek · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.deepseek.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "OpenCode Go · Messages",
+    "protocol": "anthropic",
+    "url": "https://opencode.ai/inference/go/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.lkeap.cloud.tencent.com/plan/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan (Intl) · Messages",
+    "protocol": "anthropic",
+    "url": "https://tokenhub-intl.tencentcloudmaas.com/plan/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Tencent Token Plan Enterprise Pro · Messages",
+    "protocol": "anthropic",
+    "url": "https://tokenhub.tencentmaas.com/plan/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM · Messages",
+    "protocol": "anthropic",
+    "url": "https://open.bigmodel.cn/api/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Zhipu GLM en · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.z.ai/api/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan Coding Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://qianfan.baidubce.com/anthropic/coding/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baidu Qianfan Token Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://qianfan.baidubce.com/anthropic/tokenplan/personal/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 · Messages",
+    "protocol": "anthropic",
+    "url": "https://maas.qianwenaiapi.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "千问AI平台 Coding Plan · Messages",
+    "protocol": "anthropic",
+    "url": "https://coding.dashscope.aliyuncs.com/apps/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.stepfun.com/step_plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "StepFun en · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.stepfun.ai/step_plan/v1",
+    "group": "relay"
+  },
+  {
+    "name": "ModelScope · Messages",
+    "protocol": "anthropic",
+    "url": "https://api-inference.modelscope.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Longcat · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.longcat.chat/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "XingChenAGI · Messages",
+    "protocol": "anthropic",
+    "url": "https://api-maas.teleai.com.cn/v1",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.minimax.cn/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax en · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.minimax.io/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "BaiLing · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.ant-ling.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "RelaxyCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://www.relaxycode.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "E-FlowCode · Messages",
+    "protocol": "anthropic",
+    "url": "https://e-flowcode.cc/v1",
+    "group": "relay"
+  },
+  {
+    "name": "TheRouter · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.therouter.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Baseten · Messages",
+    "protocol": "anthropic",
+    "url": "https://inference.baseten.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Novita AI · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.novita.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama Cloud · Messages",
+    "protocol": "anthropic",
+    "url": "https://ollama.com/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Ollama · Messages",
+    "protocol": "anthropic",
+    "url": "http://localhost:11434/v1",
+    "group": "local"
+  },
+  {
+    "name": "LM Studio · Messages",
+    "protocol": "anthropic",
+    "url": "http://localhost:1234/v1",
+    "group": "local"
+  },
+  {
+    "name": "llama.cpp · Messages",
+    "protocol": "anthropic",
+    "url": "http://127.0.0.1:9931/v1",
+    "group": "local"
+  },
+  {
+    "name": "vLLM · Messages",
+    "protocol": "anthropic",
+    "url": "http://localhost:8000/v1",
+    "group": "local"
+  },
+  {
+    "name": "DeepInfra · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.deepinfra.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Vercel AI Gateway · Messages",
+    "protocol": "anthropic",
+    "url": "https://ai-gateway.vercel.sh/claude-code/v1",
+    "group": "relay"
+  },
+  {
+    "name": "SambaNova · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.sambanova.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "DigitalOcean · Messages",
+    "protocol": "anthropic",
+    "url": "https://inference.do-ai.run/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Hugging Face · Messages",
+    "protocol": "anthropic",
+    "url": "https://router.huggingface.co/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Fireworks AI · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.fireworks.ai/inference/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.xiaomimimo.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo Token Plan (China) · Messages",
+    "protocol": "anthropic",
+    "url": "https://token-plan-cn.xiaomimimo.com/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "JieKou AI · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.jiekou.ai/anthropic/v1",
+    "group": "relay"
+  },
+  {
+    "name": "AICodeWith · Messages",
+    "protocol": "anthropic",
+    "url": "https://api.aicodewith.ai/v1",
+    "group": "relay"
+  },
+  {
+    "name": "Z.ai API Key",
+    "protocol": "chat",
+    "url": "https://api.z.ai/api/anthropic",
+    "group": "relay"
+  },
+  {
+    "name": "BigModel API Key",
+    "protocol": "chat",
+    "url": "https://open.bigmodel.cn/api/anthropic",
+    "group": "relay"
+  },
+  {
+    "name": "Moonshot Kimi",
+    "protocol": "chat",
+    "url": "https://api.moonshot.cn/anthropic",
+    "group": "relay"
+  },
+  {
+    "name": "DeepSeek · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.deepseek.com/anthropic",
+    "group": "relay"
+  },
+  {
+    "name": "MiniMax · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.minimax.cn/anthropic",
+    "group": "relay"
+  },
+  {
+    "name": "Qwen",
+    "protocol": "chat",
+    "url": "https://dashscope.aliyuncs.com/apps/anthropic",
+    "group": "relay"
+  },
+  {
+    "name": "Xiaomi MiMo · Chat Completions",
+    "protocol": "chat",
+    "url": "https://api.xiaomimimo.com/anthropic",
+    "group": "relay"
+  }
+]

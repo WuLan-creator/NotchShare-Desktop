@@ -1,0 +1,7 @@
+{
+  "name": "notchshare-hostkey-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned build input for the credential-free SSH host-key probe",
+  "dependencies": { "ssh2": "1.17.0" }
+}

@@ -1,0 +1,32 @@
+/* The identity stays inside the existing WIsland computer tile and grid tracks. */
+.wi-home .wi-pair-home {min-width:0;gap:3px}
+.wi-home .wi-pair-open {display:grid;justify-items:center;gap:3px;padding:2px 7px}
+.wi-pair-line {display:flex;align-items:center;justify-content:center;gap:5px;max-width:100%;min-height:20px;font-size:12px;line-height:1.2}
+.wi-pair-digits {font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap;user-select:text}
+:is(.wi-home,.wi-pair-local) .wi-pair-eye {display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;color:#fff}
+:is(.wi-home,.wi-pair-local) .wi-pair-eye svg {width:16px;height:16px}
+:is(.wi-home,.wi-pair-local) .wi-pair-eye:disabled {opacity:.55}
+.wi-home .wi-pair-home [data-pair-error] {text-align:center;white-space:normal}
+.wi-pair-form {display:grid;gap:6px;min-width:0}
+.wi-pair-form fieldset {padding:0;margin:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.wi-pair-form label {display:grid;gap:3px;font-size:12px}
+.notchshare-native .wi-pair-form input[aria-invalid=true] {border-color:#f2ad9f}
+.wi-pair-help,.notchshare-native .wi-pair-form .wi-pair-network {margin:0;font-size:11px;color:#dfdbe9}
+.notchshare-native .wi-pair-form [data-pair-submit] {justify-self:start}
+
+.wi-pair-disclosure {min-width:0;display:grid;align-content:start;gap:3px;width:100%}
+.wi-device-pairing {display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,1.6fr);gap:8px}
+.wi-pair-local {min-width:0;align-self:start;gap:6px}
+.wi-pair-local .wi-pair-line {justify-content:flex-start;flex-wrap:wrap}
+.wi-pair-local .wi-pair-eye {padding:0;border:1px solid #898396;background:#393647;cursor:pointer}
+.wi-pair-local .wi-pair-eye:focus-visible,.wi-pair-dialog button:focus-visible {outline:2px solid white;outline-offset:2px}
+.wi-home .wi-pair-disclosure>small {text-align:center}
+.notchshare-native .wi-pair-form .wi-pair-warning {margin:0;color:#ffddaa;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.wi-pair-dialog {box-sizing:border-box;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 20px);margin:auto;padding:14px 16px;border:1px solid #797487;border-radius:12px;background:#252536;color:#faf8ff;overflow:auto;overscroll-behavior:contain}
+.wi-pair-dialog::backdrop {background:rgba(12,12,20,.58)}
+.wi-pair-dialog h2,.wi-pair-dialog p {margin:0 0 8px;overflow-wrap:anywhere}
+.wi-pair-dialog h2 {font-family:inherit;font-weight:600;font-size:16px;line-height:1.35}
+.wi-pair-dialog p {font-size:13px;line-height:1.45}
+.wi-pair-dialog [data-pair-deadline] {font-size:12px;color:#d3cede}
+.wi-pair-dialog [role=alert] {color:#ffdbbb}
+.wi-pair-actions {display:flex;justify-content:flex-end;gap:8px}

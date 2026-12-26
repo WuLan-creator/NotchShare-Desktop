@@ -1,0 +1,29 @@
+{
+  "extends": "@electron-toolkit/tsconfig/tsconfig.web.json",
+  "include": [
+    "src/renderer/**/*",
+    "src/shared/**/*",
+    "src/preload/index.d.ts",
+    "src/preload/types/**/*",
+    "../sdk/**/*",
+    "../island/candidate-text.ts",
+    "../island/island-file-drop.ts",
+    "../island/remote-panel.tsx",
+    "../island/remote-target.ts",
+    "../island/server-status.tsx",
+    "../../modules/server-ops/ui/**/*"
+  ],
+  "compilerOptions": {
+    "composite": true,
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@notchshare/*": [
+        "../island/*"
+      ],
+      "@/*": [
+        "./src/renderer/*"
+      ]
+    }
+  }
+}

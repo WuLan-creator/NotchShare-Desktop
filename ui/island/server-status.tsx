@@ -1,0 +1,22 @@
+import React from 'react';
+import type {ServerOpsView} from '../sdk/candidate';
+import {moduleLabels as m,serverStatusLabels as s} from './candidate-text';
+function bytes(n:number|null|undefined){if(n===null||n===undefined)return '—';if(n>=1024**3)return `${(n/1024**3).toFixed(1)} GB`;if(n>=1024**2)return `${(n/1024**2).toFixed(0)} MB`;return `${Math.round(n/1024)} KB`;}
+function percent(n:number|null|undefined){return n===null||n===undefined?'—':`${n.toFixed(1)}%`;}
+function uptime(n:number|null|undefined){if(n===null||n===undefined)return '—';return n>=86400?`${Math.floor(n/86400)} ${s.days} ${Math.floor(n%86400/3600)} ${s.hours}`:n>=3600?`${Math.floor(n/3600)} ${s.hours} ${Math.floor(n%3600/60)} ${s.minutes}`:`${Math.floor(n/60)} ${s.minutes}`;}
+function Metric({title,value,detail,usage}:{title:string;value:string;detail?:string;usage?:number|null}){return <article className="metric-card"><span>{title}</span><strong>{value}</strong>{usage!==null&&usage!==undefined&&<meter className="metric-meter" min={0} max={100} low={75} high={90} optimum={40} value={usage} aria-label={title}/>}<small>{detail||' '}</small></article>;}
+export function ServerStatus({view,now}:{view?:ServerOpsView;now:number}){
+  if(!view?.servers.length)return <p className="empty-state">{s.noServers}</p>;
+  return <section className="stack server-dashboard" data-view="status">{view.servers.map(server=>{
+    const telemetry=server.telemetry,sample=telemetry?.sample,rootDisk=sample?.disks.find(d=>d.mount==='/')||sample?.disks[0],stale=telemetry?.status==='stale'||!server.online;
+    return <article className="stack" key={server.id}><div className="heading"><strong>{server.name}</strong><span className={server.online?'status-chip online':'status-chip'}>{server.online?m.online:m.offline}</span></div>
+      {!server.online&&<p className="warning" role="status">{s.offline}</p>}{telemetry?.status==='unsupported'&&<p role="status">{s.oldAgent}</p>}{telemetry?.status==='stale'&&<p className="warning">{s.stale}</p>}{telemetry?.status==='partial'&&<p className="muted">{s.partial}</p>}
+      {!sample?<p className="muted">{telemetry?.status==='unsupported'?s.none:s.waiting}</p>:<div className={stale?'stack stale-data':'stack'}>
+        <div className="metric-grid"><Metric title={s.cpu} value={percent(sample.cpu_percent)} usage={sample.cpu_percent} detail={sample.load_average?`${s.load} ${sample.load_average.map(v=>v?.toFixed(1)||'—').join(' / ')}`:s.sampling}/><Metric title={s.memory} value={percent(sample.memory?.used_percent)} usage={sample.memory?.used_percent} detail={`${bytes(sample.memory?.used_bytes)} / ${bytes(sample.memory?.total_bytes)}`}/><Metric title={s.disk} value={percent(rootDisk?.used_percent)} usage={rootDisk?.used_percent} detail={`${bytes(rootDisk?.used_bytes)} / ${bytes(rootDisk?.total_bytes)}`}/><Metric title={s.uptime} value={uptime(sample.uptime_seconds)} detail={`${s.sample} ${telemetry?.received_at?Math.max(0,Math.floor(now/1000-telemetry.received_at)):0} ${s.secondsAgo}`}/></div>
+        <article className="surface"><h2>{s.projects}</h2>{!sample.projects_configured&&<p>{s.unconfigured}</p>}{sample.projects.map(project=><div className="server-project" key={project.id}><div><strong>{project.name}</strong><small>{project.source}{project.restart_count!==null?` · ${project.restart_count} ${s.restarts}`:''}{project.http_status!==null?` · HTTP ${project.http_status}`:''}</small></div><span className={`status-chip ${['running','healthy'].includes(project.state)?'online':['failed','unhealthy'].includes(project.state)?'warning':''}`}>{s[project.state as 'running']||s.unknown}</span></div>)}</article>
+        <details className="surface"><summary>{s.partitions}</summary>{sample.disks.map(d=><div className="disk-row" key={d.mount}><div className="heading"><strong>{d.mount}</strong><span>{percent(d.used_percent)}</span></div>{d.used_percent!==null&&<meter className="metric-meter" aria-label={d.mount} min={0} max={100} value={d.used_percent}/>}<small>{bytes(d.used_bytes)} / {bytes(d.total_bytes)} · {s.available} {bytes(d.available_bytes)}</small></div>)}</details>
+        <details className="surface"><summary>{s.network}</summary>{sample.network.map(v=><div className="disk-row" key={v.interface}><strong>{v.interface}</strong><p>↓ {bytes(v.rx_bytes_per_second)}/s　↑ {bytes(v.tx_bytes_per_second)}/s</p></div>)}</details>
+      </div>}
+    </article>;
+  })}</section>;
+}

@@ -1,0 +1,58 @@
+.studio-cat{
+  --cat-edge:#1a3049;
+  --cat-rim:#9ce6e9;
+  --cat-shade:#9bbce0;
+  --cat-iris:#fab453;
+  --cat-whiskers:#294058;
+  /* The surface edge is at y=79 in the 166×90 drawing. */
+  position:absolute;left:39.2157%;bottom:0;width:40.6863%;height:auto;
+  transform:translateY(12.2222%);z-index:1;pointer-events:none;user-select:none
+}
+.night .studio-cat{
+  --cat-edge:#101e35;
+  --cat-rim:#88f9e3;
+  --cat-shade:#9bbce0;
+  --cat-iris:#5eded5;
+  --cat-whiskers:#d4f6ff
+}
+.small .studio-cat,.studio-cat :is(.cat-stars,.cat-gasp,.cat-worry,.cat-dizzy),
+.studio-cat:is([data-state=crossed],[data-state=faint]) .cat-smile,
+.studio-cat[data-state=faint] .cat-normal{display:none}
+.studio-cat[data-state=crossed] .cat-worry,
+.studio-cat:is([data-state=crossed],[data-state=faint]) .cat-gasp,
+.studio-cat[data-state=faint] :is(.cat-stars,.cat-dizzy){display:inline}
+
+@media(prefers-reduced-motion:no-preference){
+  .studio-cat .cat-pupil{transition:transform .09s ease-out}
+  .studio-cat[data-state=crossed] .cat-tumble{
+    transform-origin:83px 79px;animation:cat-flinch 1s ease-out
+  }
+  .studio-cat[data-state=faint] .cat-tumble{
+    transform-origin:83px 79px;animation:cat-topple 1.65s ease-in-out
+  }
+  .studio-cat[data-state=faint] .cat-paw{animation:cat-slip 1.65s ease-in-out}
+  .studio-cat[data-state=faint] .cat-stars{animation:cat-spark 1.65s ease-out both}
+  @keyframes cat-flinch{
+    16%{transform:scale(1.02,.94)}
+    36%{transform:scale(1,1)}
+    75%,85%,95%{transform:translateX(-.75px)}
+    80%,90%{transform:translateX(.75px)}
+  }
+  @keyframes cat-topple{
+    9%{transform:translateY(-2px) rotate(-6deg)}
+    22%{transform:translateY(7px) rotate(13deg)}
+    40%,64%{transform:translateY(79px) rotate(24deg)}
+    85%{transform:translateY(-4px)}
+    92%{transform:translateY(1px)}
+  }
+  @keyframes cat-slip{
+    25%{transform:translateY(0)}
+    42%,63%{transform:translateY(1px) scaleY(.77)}
+    83%{transform:translateY(-2px)}
+  }
+  @keyframes cat-spark{
+    0%,15%{opacity:0;transform:translateY(21px)}
+    38%{opacity:1;transform:translateY(6px)}
+    72%,100%{opacity:0;transform:translateY(-2px)}
+  }
+}

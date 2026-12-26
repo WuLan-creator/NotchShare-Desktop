@@ -1,0 +1,25 @@
+[graph]
+# Keep the audit aligned with every architecture in the signed desktop channel.
+targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "x86_64-apple-darwin"]
+
+[advisories]
+yanked = "deny"
+# Reviewed M0-only indirect dependencies. Vulnerability advisories still fail.
+# Retain cargo-audit's warning and re-review before M1 production packaging.
+ignore = [
+  { id = "RUSTSEC-2024-0436", reason = "Unmaintained paste 1.0.15 is a locked build-time macro via netwatch. M0 evaluation only. See ADR-LICENSE-01." },
+  { id = "RUSTSEC-2026-0543", reason = "Unmaintained chrono is required by the locked Windows WMI dependency. M0 evaluation only. See ADR-LICENSE-01." },
+]
+[licenses]
+allow = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unicode-3.0", "Zlib"]
+# This package contains public CA certificate data, not copied application code.
+exceptions = [{ crate = "webpki-roots@1.0.11", allow = ["CDLA-Permissive-2.0"] }]
+[bans]
+multiple-versions = "warn"
+deny = [
+  { crate = "paste", wrappers = ["netlink-packet-core"], reason = "M0-only indirect macro" },
+  { crate = "chrono", wrappers = ["wmi"], reason = "M0-only Windows WMI dependency" },
+]
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

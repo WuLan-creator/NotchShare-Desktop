@@ -1,0 +1,19 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"NotchShare monitor connection v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema","transport","endpoint"],
+  "properties":{
+    "schema":{"const":"notchshare.connection.v1"},
+    "title":{"type":"string","minLength":1,"maxLength":80,"pattern":"\\S"},
+    "transport":{"enum":["mcp","json"]},
+    "endpoint":{"type":"string","format":"uri","maxLength":1024}
+  },
+  "oneOf":[
+    {"properties":{"endpoint":{"pattern":"^https://"}}},
+    {"properties":{"transport":{"const":"mcp"},"endpoint":{"const":"http://127.0.0.1:47661/notchshare-demo/mcp"}}},
+    {"properties":{"transport":{"const":"json"},"endpoint":{"const":"http://127.0.0.1:47661/notchshare-demo/status.json"}}}
+  ],
+  "$comment":"Runtime additionally rejects credentials, queries, fragments, redirects and nonpublic addresses. Tokens never belong in this document."
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=NotchShare server operations agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/lib/notchshare-server-agent/notch-server-agent serve --data-dir %h/.local/state/notchshare-server-agent
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

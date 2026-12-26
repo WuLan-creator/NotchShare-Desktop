@@ -1,0 +1,168 @@
+# 把自己的网站接到灵动岛
+
+先选想看到的内容。同一台电脑可以同时添加多个网站。
+
+| 目标 | 网站要做什么 | 用户点击哪里 |
+| --- | --- | --- |
+| 访问超时、HTTP 错误 | 已有可公开访问的页面即可 | 设置 → 网站与 SSH → 网站来源，添加网址 |
+| 哪个任务失败、原因是什么 | 提供可鉴权的状态快照，用采集任务自己的结果更新状态 | 导入网站给的连接文件，保持只读 |
+| 谁需要审批、哪里要填一段文字或验证码 | 再提供事务、逐项权限检查和处理回执 | 连接时勾选允许处理事务，预览并保存 |
+
+普通网址检查无法推断爬虫有没有跑完、页面有没有新增订单或 JavaScript 是否成功渲染。业务判断由网站负责。客户端负责呈现、暂缓、提醒和提交用户的选择。
+
+## 第一次连接
+
+1. 在网站管理页登录，点 **连接 NotchShare**。网站按下文生成一个 `.notchshare` 文件。桌面应用也支持手填网站提供的完整地址和配对码。
+2. 打开文件，或在 **设置 → 网站与 SSH → 网站来源** 中选 **导入连接文件**。核对域名，只为信任的网站开启处理事务。
+3. 点击预览，检查站点名称、实际权限和内容，再点保存。预览会兑换一次性码。超时、取消后重来或再连另一台电脑，请重新生成文件。
+4. 到 **网站监控** 查看详情。第一次测试时，先发布一次正常结果，再发布两次不同轮次的失败。确认卡片能弹出，并检查恢复是否生效。
+5. 移除连接时，同时在网站后台吊销相应设备。删除已用文件，勿将其转发或提交到 Git。
+
+## 网络和端口
+
+```text
+NotchShare 客户端 ──出站 HTTPS──▶ 网站原域名 TCP 443
+                                ├── /                 原有网站
+                                └── /notchshare/v2/   同机反向代理
+                                        ↓
+                               127.0.0.1:8765 或现有后端
+```
+
+- 桌面端主动拉取快照，不需要公网 IP、入站 Webhook、路由器端口转发或 Tailscale 账号。只读通常每 60 秒检查一次，互动连接通常每 3 秒检查一次。服务器可按授权内容返回 `304`。网络故障时退避。
+- 正式连接文件使用有效证书、公开可解析的域名和标准 HTTPS 端口 443。URL 必须以 `/notchshare/v2/` 结尾。不要在地址中写账号、口令或参数。使用同域相对路径指向详情页。
+- 本机回环、私有地址、Tailscale IP、部分代理生成的合成 IP 和重定向均可能被客户端拒绝。遇到失败先检查域名解析、证书和路径。请为这个域名提供可验证的真实地址。
+- 下例中的 8765 仅在网站服务器本机监听，可用 `serve --port 8766` 修改，并同步调整反向代理。已有后端可直接实现三个接口，连这个本地端口都不需要。不要把开发服务器直接暴露到网络。
+
+## 用 Python 跑通只读接入
+
+示例使用 Python 3.11+ 标准库和 SQLite。进入仓库根目录，使用同一个账号、工作目录和数据库启动服务和发布事件。正式部署时把数据库放在静态文件目录以外，使用绝对路径并限制读写权限。
+
+```sh
+python3 examples/website/notchshare.py --name "采集中心" serve
+```
+
+将下列内容放入已有 HTTPS 站点的 Nginx `server` 块。保留原始路径，禁止代理缓存。多机部署请将回环地址换成受保护的内部上游，并自行配置访问控制。
+
+```nginx
+location ^~ /notchshare/v2/ {
+    client_max_body_size 8k;
+    proxy_pass http://127.0.0.1:8765;
+    proxy_set_header Host $host;
+    proxy_set_header Authorization $http_authorization;
+    proxy_set_header If-None-Match $http_if_none_match;
+    proxy_cache off;
+    proxy_buffering off;
+    proxy_connect_timeout 3s;
+    proxy_read_timeout 10s;
+}
+```
+
+生产环境可将 `Connector` 作为 WSGI 应用挂载到现有后端，保持完整 PATH_INFO。使用进程管理、TLS、限流和正常的备份策略。日志不要记录请求正文、授权头、邀请码、人工答案或验证码图片。
+
+另开终端。把 `https://status.example.org` 替换成自己的真实站点。以下命令生成一次只读授权文件。只通过本人受控的方式取回该文件。
+
+```sh
+python3 examples/website/notchshare.py publish orders "订单采集" 1 ok
+python3 examples/website/notchshare.py pair https://status.example.org orders.notchshare
+```
+
+完成桌面配对后，逐个发布下列变化。等待客户端读取每种状态，或在客户端主动刷新。最后两行演示恢复。
+
+```sh
+python3 examples/website/notchshare.py publish orders "订单采集" 2 partial --reason "还在分页"
+python3 examples/website/notchshare.py publish orders "订单采集" 3 failure --reason "连接超时"
+python3 examples/website/notchshare.py publish orders "订单采集" 4 failure --reason "连续超时" --path /admin/orders
+python3 examples/website/notchshare.py publish orders "订单采集" 5 ok
+python3 examples/website/notchshare.py publish orders "订单采集" 6 ok
+python3 examples/website/notchshare.py devices
+```
+
+撤销时使用 `python3 examples/website/notchshare.py revoke 设备ID`。示例中一次性文件有效十分钟，每台设备凭据有效九十天，到期重新配对。服务器持久化存储凭据摘要。请定期清理失效凭据并审查设备权限。
+
+## 给后台加一个「连接 NotchShare」按钮
+
+复用你网站现有的登录和防跨站请求伪造保护。以下是 Flask 路由示例，使用与上面相同的数据库。把 `require_monitor_admin`、`current_user`、`csrf_token`、域名和目录替换成业务系统中的实现。站点地址来自服务器可信配置。
+
+```python
+# 将 examples/website/notchshare.py 放到网站的 Python 模块目录
+import json
+from flask import Response
+from notchshare import Connector
+
+connector = Connector("/srv/private/notchshare.sqlite3", "采集中心")
+
+@app.post("/admin/connect-notchshare")
+@require_monitor_admin
+def connect_notchshare():
+    data = connector.invite("https://status.example.org", actor=str(current_user.id))
+    return Response(json.dumps(data), mimetype="application/json", headers={
+        "Content-Disposition": 'attachment; filename="monitor.notchshare"',
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
+    })
+```
+
+```html
+<form method="post" action="/admin/connect-notchshare">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">连接 NotchShare</button>
+</form>
+```
+
+连接文件上限 4 KiB，仅含 `schema`（`notchshare.connect.v2`）、`endpoint`（完整接口根地址）和 `code`（一次性随机码）。网站不得把长效设备令牌、登录 Cookie 或任务结果放入文件。示例数据库的状态列表对所有被授予只读权限的设备可见。多租户系统必须按租户隔离数据库或按账号过滤每一行。
+
+## 按自己网站的节奏决定提示
+
+```python
+# 在一轮任务收尾时调用，同一轮重试复用同一个单调递增的序号。
+connector.observe("orders", "订单采集", run_number, "failure",
+                  reason="请求超时", path="/admin/orders")
+```
+
+| 网站上观察到的结果 | 示例参数 | 用户感知 |
+| --- | --- | --- |
+| 在跑、未覆盖全部页面、证据不足 | `partial` | 详情可查，不打扰 |
+| 本轮已结束并明确失败 | `failure` | 独立连续两轮失败后提醒一次 |
+| 有人必须处理，例如登录失效 | `action` | 立即提醒，可带同域处理入口 |
+| 采集确实成功，包括正常零新增 | `ok` | 已有事件待连续两次成功后确认恢复 |
+
+按任务自身的计划周期设置检查。每小时任务还在跑时，不要因跨过整点就报告故障。同一轮的重试、读取快照次数、访问一个页面的次数都不算新的轮次。调度器停跑需由独立看门狗按计划和宽限期判断，再发布专门的健康状态。
+
+同一故障要保持 `incident_id` 稳定，进入新事件时再更换。只有确定同一个根因时才复用 `group_id`。已知悉只影响这一事件。暂缓可选一小时或明早九点，同网站的独立故障和待办仍可出现。普通卡片一小时后收回，网站详情保留当前状态。断网、任务消失和数据过期不能证明修复成功。
+
+## 添加审批、短文本和验证码
+
+只读命令不会签发可处理业务的权限。网站在服务端给 `Connector` 提供 `authorize(con, actor, task_id)` 与 `handle(con, actor, item, value, request_id)` 两个回调，只有已获权限的操作者可以请求 `invite(..., tasks=True)`。显示任务和提交时均需检查操作者当前权限。用户在客户端也必须明确勾选处理事务。
+
+```python
+# 下列业务回调由你的网站实现。此实例同时处理 WSGI 服务和生成邀请。
+connector = Connector("/srv/private/notchshare.sqlite3", "采集中心",
+                      authorize=may_review, handle=apply_decision)
+invitation = connector.invite("https://status.example.org", actor="reviewer-7", tasks=True)
+connector.task("reviewer-7", "允许查看报告？", kind="approval",
+               body="同事申请查看本月报告", job_id="report-123")
+connector.task("reviewer-7", "填写交付说明", kind="text", ttl=300, limit=80)
+```
+
+在同一 SQLite 事务内处理本地变更并返回 `accepted` 或 `rejected`。跨服务任务请实现可靠队列、幂等消费和最终回执，避免把投递成功解释为业务完成。通用 Python 连接器内置审批和短文本。需要图片、换图和有限次尝试时，参考[模拟站完整实现](../examples/site-connector-python/server.py)和[客户端协议校验](../ui/app/site-v2-contract.cjs)。
+
+- 验证码由网站取得并绑定当前会话，作为 `captcha` 事务发布。用户手填后提交，网站验证。请勿把答案写入快照或日志。
+- 换图或答错时更新版本，客户端清空此前输入。过期时禁止提交旧图。网站仍需人工处理时发布新的有效任务或提供获取新图的操作。只有状态文案、没有事务时，客户端无法凭空生成输入框。
+- 锁屏或数据过期后暂时隐藏互动内容，恢复时重新确认网站状态。业务动作单独授权，不能通过提醒直接执行任意系统命令。
+
+## 接口速查
+
+| 相对路径 | 鉴权与结果 |
+| --- | --- |
+| `POST enroll` | JSON `code`、`scopes`。一次性兑换。返回设备 `token` 和实际 `scopes`。 |
+| `GET snapshot` | Bearer 设备令牌。返回 `notchshare.site.v2` 的站点状态、可见任务与回执。内容未变返回对应 ETag 的 `304`，任务原截止时间不延长。 |
+| `POST action` | Bearer 设备令牌。JSON 携带 `task_id`、`revision`、`request_id` 和选项或答案。`202` 表示已接收。按请求 ID 从后续快照确认结果。 |
+
+相同请求 ID 和内容可安全重试。权限失效会被拒绝，内容冲突或已被他人处理返回 `409`，过期和旧版本返回 `410`。参考实现限制每个快照最多 64 项状态、64 项待处理事务，客户端对响应体设 2 MiB 上限。对接前可运行以下测试。
+
+```sh
+python3 -B -m unittest discover -s examples/website -p 'test_*.py'
+python3 -B -m unittest discover -s examples/site-connector-python -p 'test_*.py'
+```
+
+本机模拟站仅用于开发环境的回环测试。正式客户端对生产网站保持 HTTPS 和地址校验。若只看到「打开网站」，依次检查权限是否含 `tasks`、页面是否返回有效的互动任务、任务是否过期、系统是否锁定。

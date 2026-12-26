@@ -1,0 +1,17 @@
+id = "example"
+title = "新模块"
+version = "0.1.0"
+api = "1"
+kind = "builtin"
+platforms = ["windows", "linux"]
+permissions = ["settings"]
+[island]
+compact = []
+expanded = "ui/Expanded"
+settings = "ui/Settings"
+priority = 20
+[events]
+publishes = ["example.changed"]
+subscribes = []
+[actions]
+provides = ["refresh"]

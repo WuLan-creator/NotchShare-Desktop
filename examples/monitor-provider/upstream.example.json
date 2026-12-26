@@ -1,0 +1,5 @@
+{
+  "last_actual_observation":"2026-01-15T10:00:00Z",
+  "collector":{"count":37,"health":"running"},
+  "attachments":{"pending":2,"status":"blocked","message":"两份附件等待人工复核"}
+}

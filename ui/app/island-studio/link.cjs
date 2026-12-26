@@ -1,0 +1,192 @@
+'use strict'
+const {app,dialog,ipcMain,safeStorage,clipboard} = require('electron')
+const path = require('node:path')
+const fs = require('node:fs')
+const {createSites} = require('./live-sites.cjs')
+const {historyImage} = require('./clip-images.cjs')
+const {createFiles} = require('./live-files.cjs')
+const {createWindow} = require('./window.cjs')
+const {isRelease} = require('./mode.cjs')
+
+// These are the display fields of the site center. Answers, images and
+// connection credentials never travel in the periodic snapshot.
+function siteView(state) {
+  return {locked:false,sources:(state?.sources || []).map(source=>({
+    id:source.id,name:source.name,endpoint:source.endpoint,canAct:source.canAct,
+    availability:source.availability,
+    notices:source.notices.map(({id,kind,name,reason,count,at,mutedUntil,action_path,archived,silent,related,expiresAt})=>({id,kind,name,reason,count,at,mutedUntil,archived,silent,related,expiresAt,
+      hasAction:!!action_path})),
+    tasks:source.tasks.map(task=>({
+      id:task.id,revision:task.revision,kind:task.kind,title:task.title,body:task.body,
+      expires_at:task.expires_at,refreshable:task.refreshable,needs_image:task.needs_image,result:task.result,pending:task.pending,
+      input:task.input && {max_length:task.input.max_length},
+      options:task.options?.map(({id,label,style,confirm})=>({id,label,style,confirm}))
+    })),
+    receipt:source.receipt && {task_id:source.receipt.task_id,revision:source.receipt.revision,state:source.receipt.state}
+  }))}
+}
+
+function createLive({open,allowed,qa}) {
+  const profile = path.join(app.getPath(qa?'userData':'appData'),'notchshare-island-studio')
+  fs.mkdirSync(profile,{recursive:true,mode:0o700})
+  const sites = createSites()
+  const history=require('../clipboard-history.cjs').createHistory({
+    directory:profile,storage:qa?null:safeStorage,changed:historyChanged
+  })
+  // Only accept locally pinned identities. The KVM layout, incoming requests
+  // and further pairing events cannot increase clipboard access.
+  const lease=qa?{}:isRelease()?require('./clipboard-grant.cjs').readClipboardGrant(profile):process.platform==='win32'
+    ? require('./trial-core.cjs').trialCore({profile,root:process.env.NOTCH_INSTALL_ROOT})
+    : require('./unix-trial.cjs').readGrant(profile,app.getPath('userData'))
+  function historyChanged(){
+    if (enabled && win && !win.isDestroyed()) win.webContents.send('studio:history')
+  }
+  let win, files, handler, hosted, snapshot, previous, pending, lastHealth, chooser=false
+  let enabled = false, offline=false
+  let todos, sentTodos
+  const health = () => {
+    if (qa || !snapshot || !enabled) return
+    const data=JSON.stringify({pid:process.pid,online:!offline,paired:snapshot.peers.length,
+      clipboard:snapshot.clipboard,
+      linked:snapshot.peers.filter(p=>p.online).length,monitoring:snapshot.sites.online,
+      total:snapshot.sites.total,alerts:snapshot.sites.alerts.length,
+      incoming:snapshot.transfers.filter(t=>t.direction==='receive'&&t.state==='offered').length})
+    if (lastHealth!==data) {
+      lastHealth=data
+      try {fs.writeFileSync(path.join(profile,'linked-status.json'),data,{mode:0o600})}
+      catch {console.warn('studio_status_write_failed')}
+    }
+  }
+  let siteState
+  const siteActions = new Set(['site_v2_action','site_v2_image','site_v2_snooze','site_v2_open_notice'])
+  const siteLocked = () => handler?.clip?.locked !== false || siteState?.locked === true
+  const siteSnapshot = () => siteLocked() ? {locked:true,sources:[]} : siteView(siteState)
+  const siteAllowed = () => !siteLocked() && win && !win.isDestroyed() && win.isVisible()
+  function push(state) {
+    if (!files || !state) return
+    offline=state.error==='core_unavailable'
+    siteState=state.siteV2
+    const next = {...files.snapshot(state),offline,
+      clipboard:{enabled:!!handler.clip.state.enabled,group:!!handler.clip.state.group,
+        route:handler.clip.state.enabled?(handler.clip.preferred?
+          (handler.clip.state.peer===handler.clip.preferred?'primary':'fallback'):
+          handler.clip.state.legacyBridge?'bridge':'single'):'off',
+        protected:history.persistent,error:handler.clip.historyError?'clipboard_history_storage':handler.clip.state.error||'',
+        count:handler.clip.state.enabled?handler.clip.state.peers?.length||0:0},
+      sites:siteState?.readOnly || sites.snapshot(state,handler.isMuted),siteV2:siteSnapshot(),siteNotices:allowed('siteNotices'),
+      fileNotices:allowed('fileNotices'),todoNotices:allowed('todoNotices')}
+    const key=JSON.stringify(next)
+    if (key===previous) return
+    const clipEvent = JSON.stringify([snapshot?.peers,snapshot?.clipboard])!==JSON.stringify([next.peers,next.clipboard])
+    snapshot=next
+    if(clipEvent)historyChanged()
+    previous=key
+    if(enabled && !win.isDestroyed()) win.webContents.send('studio:snapshot',next)
+    health()
+  }
+  async function invoke(action,a,b) {
+    if (action==='snapshot') { enabled=true;health();return snapshot && {...snapshot,siteV2:siteSnapshot()} }
+    if (siteActions.has(action)) {
+      if (!siteAllowed()) throw Error('clipboard_locked')
+      if (typeof handler.siteV2!=='function') throw Error('invalid_request')
+      const result=await handler.siteV2(action,a,{visible:true,locked:false})
+      if (action==='site_v2_image' && !siteAllowed()) throw Error('clipboard_locked')
+      return result
+    }
+    if (typeof action==='string' && action.startsWith('todo-')) {
+      if (!todos) throw Error('desktop_storage_failed')
+      return todos.invoke(action,a,b)
+    }
+    if (typeof action==='string'&&action.startsWith('history-')) {
+      if (!handler || handler.clip.locked || (!qa && !win.isVisible())) throw Error('clipboard_locked')
+      if (action==='history-list'){
+        const names=new Map((snapshot?.peers||[]).map(p=>[p.id,p.name]))
+        const page=history.page(a)
+        const rows=page.rows.map(row=>({...row,source:row.source==='local'?'本机':names.get(row.source)||'已断开设备'}))
+        const {enabled,group,peers:ids}=handler.clip.state
+        const peers=enabled?(snapshot?.peers||[]).filter(p=>ids?.includes(p.id)).map(({name,online})=>({name,online})):[]
+        return {...page,persistent:history.persistent,enabled,group,peers,error:snapshot?.clipboard?.error||'',rows}
+      }
+      if (action==='history-clear')return history.clear()
+      if (typeof a!=='string' || a.length>192) throw Error('invalid_request')
+      if (action==='history-image') return historyImage(history,a,b,()=>
+        !!handler && !handler.clip.locked && !win.isDestroyed() && (qa || win.isVisible()))
+      if (action==='history-copy')return handler.clip.restore(a)
+      if (action==='history-remove')return history.remove(a)
+      throw Error('invalid_request')
+    }
+    if (action==='desktop') {
+      if (!['files','server','devices'].includes(a)) throw Error('invalid_request')
+      // A bare devices route means "pair a device" in the v102 renderer.
+      // The desktop button should open the ordinary page, without a dialog.
+      open({page:a,view:a==='devices'?'restore':a==='server'?'sites':a,activate:true})
+      return true
+    }
+    if (!snapshot || offline) throw Error('core_unavailable')
+    if (action==='choose') {
+      if (chooser || typeof a!=='boolean') throw Error('receive_choosing')
+      chooser=true
+      try {
+        const pick=await dialog.showOpenDialog(win,{properties:a?['openDirectory']:['openFile','multiSelections']})
+        return pick.canceled?null:files.stage(pick.filePaths)
+      } finally {chooser=false}
+    }
+    if(action==='stage') return files.stage(a)
+    if(typeof a!=='string' || a.length>160) throw Error('invalid_request')
+    if(action==='send' && typeof b==='string') return files.send(a,b)
+    if(action==='decide' && typeof b==='boolean') return files.decide(a,b)
+    if(action==='open') return files.open(a)
+    if(action==='recheck') {
+      const site=snapshot.sites.alerts.find(item=>item.id===a)
+      if (!site?.publicId) throw Error('invalid_request')
+      await handler.check(site.publicId)
+      return true
+    }
+    throw Error('invalid_request')
+  }
+  const api = {
+    history,lease,group:lease.group,
+    bind(options) { handler=options; files=createFiles(options) },
+    bindTodos(desktop) {
+      todos=require('./todo-bridge.cjs').createTodoBridge({desktop,copyText:async text=>{
+        if (!handler || handler.clip.locked || !win || win.isDestroyed() || (!qa&&!win.isVisible())) throw Error('clipboard_locked')
+        await clipboard.writeText(text)
+      }})
+    },
+    todosChanged() {
+      if (!todos || !win || win.isDestroyed() || win.webContents.isDestroyed()) return
+      try {
+        const next=todos.snapshot()
+        if (next!==sentTodos) { win.webContents.send('studio:todos',next); sentTodos=next }
+      } catch { console.warn('studio_todos_unavailable') }
+    },
+    get parent(){return win&&!win.isDestroyed()?win:undefined},
+    get enabled(){return enabled},
+    get busy(){return chooser || !!hosted?.busy},
+    update(state) {
+      // A poll can publish the same state twice, first before feed metadata is attached.
+      clearImmediate(pending)
+      pending=setImmediate(()=>{try {push(state)} catch { console.warn('studio_snapshot_failed') }})
+    },
+    attach(window,url) {
+      win=window
+      const wc=win.webContents
+      ipcMain.handle('studio:request',async(event,action,a,b)=>{
+        if(event.sender!==wc || event.senderFrame!==wc.mainFrame || wc.getURL()!==url) return {error:'denied'}
+        try {return {result:await invoke(action,a,b)}}
+        catch(error) {return {error:/^[a-z_]{1,52}$/.test(error.message)?error.message:'operation_failed'}}
+      })
+      win.once('closed',()=>{enabled=false;ipcMain.removeHandler('studio:request')})
+    },
+    async start(){ hosted=createWindow({profile,qa,live:api}); await hosted.ready },
+    peek(){
+      if (hosted?.win.isDestroyed()) {
+        previous=undefined
+        void api.start().catch(()=>console.warn('studio_reopen_failed'))
+      } else hosted?.peek()
+    },
+    close(){ clearImmediate(pending);hosted?.close() }
+  }
+  return api
+}
+module.exports={createLive}

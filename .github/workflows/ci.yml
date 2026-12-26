@@ -1,0 +1,79 @@
+name: NotchShare checks
+# Local checks are the default development path. A manual run chooses one job.
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Run one check
+        type: choice
+        required: true
+        default: quick
+        options:
+          - quick
+          - windows
+          - linux
+          - dependency-audit
+concurrency:
+  group: manual-notchshare-${{ github.ref }}-${{ inputs.task }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  quick:
+    if: inputs.task == 'quick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node tools/candidate/local-checks.cjs --quick
+  build-and-test:
+    if: inputs.task == 'windows' || inputs.task == 'linux'
+    runs-on: ${{ inputs.task == 'windows' && 'windows-latest' || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: cargo build --locked --bin notchd
+      - run: node --test tests/candidate-nearby.test.cjs
+  dependency-audit:
+    if: inputs.task == 'dependency-audit'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit
+      - run: rustup toolchain install 1.99.1 --profile minimal
+      - run: cargo install cargo-audit --version 0.22.2 --locked
+      - run: cargo install cargo-deny --version 0.20.2 --locked
+      - run: cargo audit
+      - run: cargo deny check
+# Desktop acceptance, release packaging and signing remain local.

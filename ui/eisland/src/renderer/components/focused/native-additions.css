@@ -1,0 +1,126 @@
+/* Layout only. Colours, fonts, shell, backgrounds, cards and buttons remain eIsland's. */
+.notch-retained-pages { position:relative; display:flex; flex-direction:column; width:100%; height:100%; min-height:0; }
+.notch-retained-pages > .settings-content { flex:1; min-height:0; }
+.notch-resource-strip { gap:9px; width:100%; justify-content:center; font-size:11px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.notch-resource-label { opacity:.65; }
+.notch-todo-reminder { flex:none; max-height:120px; overflow:auto; margin:10px 22px 0; }
+.notch-todo-reminder > div { display:flex; align-items:center; gap:8px; }
+.notch-todo-reminder > div > span { flex:1; overflow-wrap:anywhere; }
+.notch-todo-time { display:flex; align-items:center; gap:8px; margin-bottom:8px; flex:none; }
+.notch-todo-time input { width:auto; }
+.notch-assistant-body { height:100%; min-height:0; }
+.notch-verification-messages { display:flex; flex:1; flex-direction:column; min-height:0; }
+.notch-chat-verification-image img { display:block; width:auto; max-width:100%; max-height:100px; object-fit:contain; margin:4px 0; }
+.notch-chat-verification-image details { font-size:10px; margin:4px 0; }
+.notch-chat-verification-image details p, .notch-verification-reply { white-space:pre-wrap; overflow-wrap:anywhere; }
+.island-shell.maxExpand.notch-todo-page { height:480px; }
+.island-shell.shape-pill.maxExpand.notch-todo-page { height:496px; }
+.expand-todo[data-scheduled-todos] { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) minmax(220px, 33%); gap:16px; }
+.expand-todo:not([data-scheduled-todos]) > .notch-todo-column { flex:1; }
+.notch-todo-column { display:flex; flex-direction:column; gap:8px; min-width:0; min-height:0; }
+.notch-todo-body { flex:1; min-height:0; overflow:auto; }
+.notch-todo-body > .expand-todo-list { height:auto; overflow:visible; flex:none; }
+.notch-reminder-calendar { align-self:stretch; min-height:0; gap:4px; overflow:auto; padding:10px 12px; background:rgba(var(--color-text-rgb),.035); border-radius:12px; }
+.notch-reminder-calendar .expand-todo-calendar-nav strong { font-size:13px; }
+.notch-reminder-calendar .expand-todo-calendar-day { position:relative; min-height:29px; padding-bottom:5px; }
+.notch-calendar-dot { position:absolute; bottom:3px; left:calc(50% - 2px); width:4px; height:4px; border-radius:50%; background:currentColor; opacity:.8; }
+.notch-calendar-agenda { display:flex; flex-direction:column; gap:4px; padding-top:8px; margin-top:5px; border-top:1px solid rgba(var(--color-text-rgb),.12); overflow:auto; min-height:44px; }
+.notch-calendar-agenda button { display:flex; gap:8px; text-align:left; overflow-wrap:anywhere; }
+.notch-calendar-agenda time { flex:none; font-variant-numeric:tabular-nums; opacity:.7; }
+.notch-task-done { text-decoration:line-through; opacity:.55; }
+.notch-todo-summary { flex:1; align-items:center; gap:10px; min-height:29px; min-width:0; }
+.notch-todo-title { padding:4px 0; border:0; background:none; cursor:pointer; font-family:inherit; text-align:start; white-space:normal; overflow-wrap:anywhere; }
+.notch-todo-detail-actions { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+.notch-todo-detail-actions .expand-todo-delete { margin-left:0; }
+.notch-deadline-trigger { flex:none; padding:0; border:0; background:none; cursor:pointer; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.notch-deadline-trigger:is(:hover,:focus-visible) { color:var(--color-island-text); text-decoration:underline; }
+.notch-todo-reminder,.notch-reminder-calendar,.notch-calendar-agenda { scrollbar-width:none; }
+.expand-todo[data-scheduled-todos] .expand-todo-schedule-editor { grid-template-columns:minmax(0,1fr); }
+.expand-todo[data-scheduled-todos] .expand-todo-schedule-editor .expand-todo-desc { min-height:72px; }
+.notch-date-fields { display:flex; gap:8px; justify-content:center; }
+.notch-date-fields button, .notch-date-options button { color:inherit; background:transparent; border:1px solid rgba(var(--color-text-rgb),.15); border-radius:6px; padding:4px 8px; font:inherit; font-size:12px; cursor:pointer; }
+.notch-date-options { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; max-height:116px; margin-top:6px; padding:3px; overflow:auto; scrollbar-width:none; overscroll-behavior:contain; }
+.notch-date-options button { padding-inline:0; }
+.notch-date-options[data-date-options=year] { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.notch-date-options[data-date-options=day] { max-height:min(156px,38vh); }
+.notch-date-fields button:hover, .notch-date-options button:hover, .notch-date-fields button[aria-expanded=true], .notch-date-options button[aria-pressed=true] { background:rgba(var(--color-text-rgb),.13); }
+.notch-deadline-overlay { position:absolute; z-index:20; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(var(--color-text-rgb),.06); border-radius:12px; backdrop-filter:blur(18px); overflow:auto; }
+.notch-deadline-overlay .notch-deadline-card.settings-card { width:min(330px,95%); display:flex; flex-direction:column; gap:10px; padding:12px 16px; margin:auto; background:color-mix(in srgb,var(--color-island-bg) 88%,rgb(var(--color-text-rgb))); color:rgb(var(--color-text-rgb)); }
+.notch-deadline-card strong { font-size:13px; font-weight:600; }
+.notch-time-wheels { display:flex; align-items:center; justify-content:center; gap:16px; }
+.notch-wheel-column { width:72px; text-align:center; }
+.notch-wheel-column small { font-size:10px; opacity:.6; }
+.notch-time-wheel { height:84px; overflow:hidden; scrollbar-width:none; touch-action:none; user-select:none; cursor:grab; padding:28px 0; box-sizing:border-box; overscroll-behavior:contain; border-radius:8px; background:linear-gradient(transparent 28px,rgba(var(--color-text-rgb),.08) 28px,rgba(var(--color-text-rgb),.08) 56px,transparent 56px); }
+.notch-time-wheel button { display:block; width:100%; height:28px; padding:0; border:0; color:inherit; background:transparent; font:inherit; font-size:18px; font-variant-numeric:tabular-nums; opacity:.65; cursor:inherit; }
+.notch-time-wheel:active { cursor:grabbing; }
+.notch-time-wheel button[aria-pressed=true] { opacity:1; }
+.notch-deadline-actions { display:flex; justify-content:flex-end; gap:8px; }
+.notch-todo-reminder > div { align-items:flex-start; flex-direction:column; gap:4px; margin-top:4px; }
+.notch-reminder-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.notch-reminder-buttons button { font-size:11px; padding:4px 8px; }
+
+/* Match the native top-edge strip and leave its drag handle available. */
+.island-shell.notch-side-top.idle {
+  width: 150px;
+  height: 4px;
+  border-radius: 0 0 3px 3px;
+}
+.notch-side-top.idle > :not(.notch-window-drag-handle) { visibility: hidden; }
+.notch-side-top.idle .notch-window-drag-handle { inset: 0; width: 100%; height: 100%; transform: none; }
+.notch-side-top.idle .notch-window-drag-handle::after { height: 2px; }
+
+.island-shell.idle:has(> .notch-todo-lip) {
+  overflow: visible;
+  clip-path: none;
+  mask-image: none;
+}
+.island-shell.idle > .notch-todo-lip {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% - 2px);
+  left: 50%;
+  translate: -50% 0;
+  width: 58px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  visibility: visible;
+  color: inherit;
+  border: 0;
+  border-radius: 0 0 11px 11px;
+  background: linear-gradient(110deg, #494362, #4e3d61 60%, #5c4963);
+  cursor: pointer;
+}
+.notch-todo-lip:focus-visible { outline: 1px solid currentColor; outline-offset: -3px; }
+.island-shell.idle > .notch-todo-lip[data-site-verification-lip] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-notch-light-motion='false'] .notch-todo-lip { animation: notch-todo-lip-open .18s ease-out both; }
+  @keyframes notch-todo-lip-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+}
+.island-shell.notch-side-left { margin-left:0; margin-right:0; transform-origin:left center; }
+.island-shell.notch-side-right { margin-left:auto; margin-right:0; transform-origin:right center; }
+.island-shell:is(.notch-side-left, .notch-side-right).idle { width:80px; height:260px; }
+.island-shell.notch-side-left.shape-notch { border-radius:0 22px 22px 0; }
+.island-shell.notch-side-right.shape-notch { border-radius:22px 0 0 22px; }
+[data-notch-dock-switch='true'] .island-shell { transition: none !important; animation: none !important; }
+.notch-resource-vertical { width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-evenly; padding:12px 5px; }
+.notch-resource-vertical > div { display:flex; align-items:center; gap:6px; font-size:10px; font-variant-numeric:tabular-nums; }
+.notch-resource-vertical small { writing-mode:vertical-rl; text-orientation:upright; font-size:9px; opacity:.65; max-height:44px; overflow:hidden; }
+.notch-resource-vertical span { font-size:10px; }
+
+/* X11 transparent windows are cheaper to resize in one step and fade the content. */
+[data-notch-light-motion='true'] .island-shell { transition:none !important; animation:none !important; will-change:auto; }
+[data-notch-light-motion='true'] .expand-todo-collapse { transition:none; }
+[data-notch-light-motion='true'] :is(.idle-content,.max-expand-tab-slide-right,.max-expand-tab-slide-left,.max-expand-settings) { animation:notch-quick-fade .12s ease-out both; }
+[data-notch-light-motion='true'] [data-focused-page='notchShare'] :is(.max-expand-tab-transition,.notchshare-native) { animation:none; }
+[data-notch-light-motion='true'] .notchshare-native .max-expand-settings-panel { contain:paint; overscroll-behavior-y:contain; }
+[data-notch-light-motion='true'] .notch-deadline-overlay { backdrop-filter:none; background:rgba(0,0,0,.26); }
+[data-focused-settings] .notch-page-choice { display:flex; flex-direction:row; align-items:center; justify-content:space-between; gap:.5em; }
+.notch-page-choice label, .notch-page-choice > span { display:inline-flex; align-items:center; gap:.4em; }
+@keyframes notch-quick-fade { from { opacity:.75; } to { opacity:1; } }

@@ -1,0 +1,9 @@
+{
+  "title":"我的招标平台",
+  "ttl_seconds":180,
+  "observed_at":"/last_actual_observation",
+  "items":[
+    {"id":"new_notices","label":"今日新增公告","value":"/collector/count","unit":"条","state":"/collector/health","states":{"running":"ok","late":"warning","failed":"critical"}},
+    {"id":"pending_files","label":"待处理附件","value":"/attachments/pending","unit":"份","state":"/attachments/status","states":{"normal":"ok","blocked":"warning"},"detail":"/attachments/message"}
+  ]
+}

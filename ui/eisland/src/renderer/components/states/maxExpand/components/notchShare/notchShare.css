@@ -1,0 +1,35 @@
+/* Only feature-specific contents; shell, sidebar, panels, cards and themes belong to eIsland. */
+.notchshare-native { min-width: 0; color: var(--color-island-text); }
+.notchshare-native .settings-cards { min-width: 0; }
+.notchshare-native .notchshare-actions, .notchshare-native .row, .notchshare-native .heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.notchshare-native .heading { justify-content: space-between; }
+.notchshare-native :where(button:not(.max-expand-settings-sidebar-item, .settings-page-navigation-toggle, .settings-page-navigation-item, .settings-lyrics-source-btn), summary) { font: inherit; font-size: 12px; cursor: pointer; }
+.notchshare-native button:not([class]), .notchshare-native .settings-action-btn { padding: 6px 10px; color: inherit; background: rgba(var(--color-text-rgb), .06); border: 1px solid rgba(var(--color-text-rgb), .09); border-radius: 8px; }
+.notchshare-native button:disabled { opacity: .4; cursor: default; }
+.notchshare-native :is(button, input, select, textarea):focus-visible { outline: 2px solid rgba(var(--color-text-rgb), .65); outline-offset: 2px; }
+.notchshare-native p { font-size: 12px; line-height: 1.55; margin: 8px 0; overflow-wrap: anywhere; }
+.notchshare-native h2 { margin-top: 0; }
+.notchshare-native [role=alert], .notchshare-native .error { color: var(--color-error, #e77272); }
+.notchshare-native textarea, .notchshare-native select, .notchshare-native input:not([type=checkbox]) { box-sizing: border-box; max-width: 100%; width: 100%; color: inherit; font: inherit; font-size: 12px; background: rgba(var(--color-text-rgb), .04); border: 1px solid rgba(var(--color-text-rgb), .1); border-radius: 8px; padding: 8px; }
+.notchshare-native .notchshare-segments { margin-bottom: 12px; }
+.notchshare-native .notchshare-drop { width: 100%; min-height: 72px; margin: 8px 0; background: rgba(var(--color-text-rgb), .03); color: inherit; border: 1px dashed rgba(var(--color-text-rgb), .18); border-radius: 10px; }
+.notchshare-native .code { display: block; font-size: 24px; letter-spacing: .15em; padding: 10px 0; }
+/* Existing credential/captcha workflows use these feature-level classes, never their old shell CSS. */
+.notchshare-native :is(.surface, .incoming) { padding: 12px; background: rgba(var(--color-text-rgb), .025); border: 1px solid rgba(var(--color-text-rgb), .06); border-radius: 12px; margin-bottom: 10px; }
+.notchshare-native :is(.remote-panel, .module-expanded, .stack) { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.notchshare-native .remote-panel label, .notchshare-native .module-expanded label { display: block; font-size: 12px; line-height: 1.5; }
+.notchshare-native .remote-panel label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 8px; }
+.notchshare-native .remote-panel form { display: flex; flex-direction: column; gap: 10px; }
+.notchshare-native .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.notchshare-native .metric-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: rgba(var(--color-text-rgb), .04); border: 1px solid rgba(var(--color-text-rgb), .06); border-radius: 10px; }
+.notchshare-native .metric-card span, .notchshare-native small { font-size: 11px; opacity: .6; overflow-wrap: anywhere; }
+.notchshare-native .metric-card strong { font-size: 20px; font-weight: 500; }
+.notchshare-native .metric-meter, .notchshare-native progress { width: 100%; height: 5px; accent-color: var(--color-island-text); }
+.notchshare-native .server-project { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(var(--color-text-rgb), .06); }
+.notchshare-native .server-project small { display: block; margin-top: 4px; }
+.notchshare-native .status-chip { font-size: 11px; opacity: .65; white-space: nowrap; }
+.notchshare-native .module-image { display: block; max-width: 100%; padding: 6px; border: 1px solid rgba(var(--color-text-rgb), .1); border-radius: 8px; background: rgba(var(--color-text-rgb), .03); }
+.notchshare-native .module-image img { display: block; max-width: 100%; max-height: 100px; object-fit: contain; }
+.notchshare-native .module-image.enlarged img { max-height: 180px; }
+.notchshare-native .stale-data { opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .notchshare-native { animation: none; } }

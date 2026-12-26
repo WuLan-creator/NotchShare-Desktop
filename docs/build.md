@@ -1,0 +1,79 @@
+# 从源码构建 NotchShare Desktop
+
+发布源码和签名更新包按同一版本标记。先使用干净的 Git 工作区。下文中 `108` 是例子，后续发版需单调递增。构建前审查第三方许可并保留原作者署名。官方签名私钥不在仓库内，也不需要向维护者索取。
+
+## 依赖与目录
+
+- 目标平台为 x64 Windows、Intel macOS 或 amd64 Linux。使用 Git、Python 3.12+、Node.js（见 `.nvmrc`）、npm、pnpm（见 `package.json`）、Rust（见 `rust-toolchain.toml`）和对应平台的本地编译器。
+- Windows 使用 Visual Studio C++ 生成工具、Windows SDK、.NET Framework x64 的 C# 编译器和 NSIS 3。Mac 使用 Xcode 命令行工具、CMake 3.31、Ninja 和 codesign。Linux 使用系统开发工具链及所需桌面开发库。
+- `crates/` 是原生核心和传输。`ui/app/` 是主进程与灵动岛。`ui/eisland/` 是桌面界面。`ui/updater/` 处理更新。`examples/` 包含网站接入示例。`tools/public/` 负责公开发行的签名清单、安装器和验证。
+- 在仓库根目录执行。Windows 将 `python3` 换成 `python`。使用默认的 `target/release` 输出路径。将临时文件保存在 `.local/` 或仓库以外。
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+npm ci --prefix ui/eisland --ignore-scripts
+node tools/build-ui.mjs
+cargo build --release --locked --bin notchd
+node tools/candidate/local-checks.cjs --quick
+npm test
+python3 -B -m unittest discover -s examples/website -p 'test_*.py'
+python3 -B -m unittest discover -s examples/site-connector-python -p 'test_*.py'
+```
+
+忽略依赖安装脚本时，桌面运行时不会自动下载。可将 `NOTCH_TEST_ELECTRON` 设为本机受信的 Electron 45.2.1 可执行文件，将 `NOTCH_TEST_CORE` 设为刚构建的 `notchd` 绝对路径。执行 `node tools/candidate/test-workspace.cjs` 和 `node tools/candidate/test-island-studio.cjs` 进行桌面回归。部分用例依赖图形桌面、Unix 信号或特定平台。请先查看跳过项。不要拿正在传输数据的个人资料目录测试。
+
+## 维护自己的发行渠道
+
+若只做界面或协议开发，可以停在上一步。若自行发布，请使用独立的仓库、应用标识、资料路径和密钥。修改 `ui/app/github-updates.cjs` 的公开发行源并同步修改帮助链接和更新测试。`tools/public/release-public.pem` 是本项目的公钥。以下命令生成**新发行者**的密钥，请在隔离的构建环境执行并妥善保存私钥。
+
+```sh
+openssl genpkey -algorithm Ed25519 -out /secure/desktop-private.pem
+openssl pkey -in /secure/desktop-private.pem -pubout -out tools/public/release-public.pem
+```
+
+只提交自己的公钥、源码和相应说明，再从同一个干净的提交构建三个目标。私钥应只存在于授权的签名环境。每一个目标都需要上述公共构建步骤，接着运行相应的本机步骤。
+
+**Windows PowerShell**　如需可选的 Windows 主机服务，在受控签名环境执行 `build_host.py`，其输出位于 `artifacts/hostd/`。没有服务组件时不要承诺无人值守的 Windows 主机功能。
+
+```powershell
+.\tools\candidate\build-primary-frame.ps1
+python tools/candidate/build_host.py --version 108 --private-key X:\secure\desktop-private.pem --public-key tools/public/release-public.pem
+python tools/candidate/pack.py --version 108 --output .local/app-win32 --application-only --public-key tools/public/release-public.pem
+```
+
+**Intel Mac**
+
+```sh
+python3 tools/candidate/build-mac-rdp.py .local/mac-rdp
+python3 tools/candidate/pack.py --version 108 --output .local/app-darwin --application-only --public-key tools/public/release-public.pem --new-intel-runtime
+```
+
+**UOS / Debian amd64**
+
+```sh
+python3 tools/candidate/pack.py --version 108 --output .local/app-linux --application-only --public-key tools/public/release-public.pem
+```
+
+各端得到 `.local/application-平台-x64-v108.tar.gz`。应用归档最多 64 MiB，展开后最多 128 MiB。重新构建请使用新的空输出目录。不能将其他架构或平台的原生程序直接混入归档。
+
+## 生成签名清单和离线安装包
+
+将同一个提交的三份归档送到签名环境的 `.local/dist/`，依次命名为 `win32-x64.tar.gz`、`darwin-x64.tar.gz`、`linux-x64.tar.gz`。签名前逐项检查来源、版本、文件清单和许可证。以下示例使用 POSIX shell。
+
+```sh
+node tools/public/sign.cjs packages .local/dist 108 /secure/desktop-private.pem "$(git rev-parse HEAD)"
+```
+
+签名工具会保留输入，并生成 `manifest.json` 和按 SHA-256 命名的三个归档。把后四项和公开密钥带回安装器构建环境，无需带回私钥。从 [Electron 45.2.1 官方发行页](https://github.com/electron/electron/releases/tag/v45.2.1) 下载原始 `electron-v45.2.1-平台-x64.zip`，按原名放入 `.local/runtime/`。安装器工具会对照内置摘要验证。
+
+```sh
+python3 tools/public/desktop.py linux --release .local/dist --runtime .local/runtime --work .local/installer
+python3 tools/public/desktop.py darwin --release .local/dist --runtime .local/runtime --work .local/installer
+python3 tools/public/desktop.py win32 --release .local/dist --runtime .local/runtime --work .local/installer --nsis makensis
+```
+
+分别在满足依赖的系统上执行。Mac 默认使用系统 codesign，也支持 `--signer` 指定 rcodesign。临时签名不能替代开发者证书或 Apple 公证。Windows 企业分发可在生成校验和之前用自有证书完成平台签名。
+
+汇总三个安装包、更新清单、三个按摘要命名的归档和 `release-public.pem`。运行 `python3 tools/public/verify.py .local/dist --source "$(git rev-parse HEAD)"`。Windows 在独立空目录以 `/S /VERIFY /D=绝对路径` 测试安装器，`/D=` 放在最后。再用 `--windows-root 绝对路径` 检查安装后的内容。校验和与签名见 [安全说明](../SECURITY.md)。
+
+实际发布前请在三台测试机上分别验证首启、重启、更新、权限、断线恢复和卸载。替换原生依赖时需再次验证平台权限和签名。不要上传调试资料、命名未处理的输入归档、设备配置、网站邀请、签名私钥或本地日志。GitHub Release 标签采用 `notchshare-v108` 形式。

@@ -1,0 +1,77 @@
+'use strict';
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+contextBridge.exposeInMainWorld('notchCandidate', {
+  websiteChoose:()=>ipcRenderer.invoke('candidate:website-choose'),
+  websiteConnect:(id,manual)=>ipcRenderer.invoke('candidate:website-connect',id,manual),
+  websiteRemove:id=>ipcRenderer.invoke('candidate:website-remove',id),
+  websiteManualVerification:(source,site)=>ipcRenderer.invoke('candidate:website-manual-verification',source,site),
+  websiteMuteVerification:(source,site)=>ipcRenderer.invoke('candidate:website-mute-verification',source,site),
+  sshStatus:{
+    view:()=>ipcRenderer.invoke('candidate:ssh-view'),
+    chooseKey:()=>ipcRenderer.invoke('candidate:ssh-key'),
+    releaseKey:keyRef=>ipcRenderer.invoke('candidate:ssh-release-key',keyRef),
+    inspect:fields=>ipcRenderer.invoke('candidate:ssh-inspect',fields),
+    connect:ticket=>ipcRenderer.invoke('candidate:ssh-connect',ticket),
+    read:id=>ipcRenderer.invoke('candidate:ssh-read',id),
+    remove:id=>ipcRenderer.invoke('candidate:ssh-remove',id),
+  },
+  monitorSources:{
+    demo:()=>ipcRenderer.invoke('candidate:monitor-demo'),
+    preview:(connection,token)=>ipcRenderer.invoke('candidate:monitor-preview',connection,token),
+    offline:snapshot=>ipcRenderer.invoke('candidate:monitor-offline',snapshot),
+    add:(connection,token,selected)=>ipcRenderer.invoke('candidate:monitor-add',connection,token,selected),
+    refresh:id=>ipcRenderer.invoke('candidate:monitor-refresh',id),
+    remove:id=>ipcRenderer.invoke('candidate:monitor-remove',id),
+    select:(id,ids)=>ipcRenderer.invoke('candidate:monitor-select',id,ids),
+  },
+  publicSites:{
+    add:(url,mode)=>ipcRenderer.invoke('candidate:public-sites-add',url,mode),
+    remove:id=>ipcRenderer.invoke('candidate:public-sites-remove',id),
+    check:id=>ipcRenderer.invoke('candidate:public-sites-check',id),
+  },
+  verification:{
+    read:()=>ipcRenderer.invoke('candidate:verification-read'),
+    clear:()=>ipcRenderer.invoke('candidate:verification-clear'),
+    onChange:callback=>{const listener=()=>callback();ipcRenderer.on('candidate:verification-changed',listener);return()=>ipcRenderer.removeListener('candidate:verification-changed',listener);}
+  },
+  models:{
+    status:()=>ipcRenderer.invoke('candidate:models-status'),
+    login:()=>ipcRenderer.invoke('candidate:models-account-login'),
+    cancelLogin:()=>ipcRenderer.invoke('candidate:models-account-cancel'),
+    logout:()=>ipcRenderer.invoke('candidate:models-account-logout'),
+    openAccountSite:provider=>ipcRenderer.invoke('candidate:models-account-link',provider),
+    save:fields=>ipcRenderer.invoke('candidate:models-save',fields),
+    remove:id=>ipcRenderer.invoke('candidate:models-remove',id),
+    select:selection=>ipcRenderer.invoke('candidate:models-select',selection),
+    discover:fields=>ipcRenderer.invoke('candidate:models-discover',fields),
+    chat:fields=>ipcRenderer.invoke('candidate:models-chat',fields),
+    abort:id=>ipcRenderer.invoke('candidate:models-abort',id),
+    onEvent:callback=>{const listener=(_,event)=>callback(event);ipcRenderer.on('candidate:models-event',listener);return()=>ipcRenderer.removeListener('candidate:models-event',listener);},
+    onUpdate:callback=>{const listener=(_,state)=>callback(state);ipcRenderer.on('candidate:models-update',listener);return()=>ipcRenderer.removeListener('candidate:models-update',listener);}
+  },
+  kimi:{
+    status:()=>ipcRenderer.invoke('candidate:kimi-status'),
+    save:fields=>ipcRenderer.invoke('candidate:kimi-save',fields),
+    clear:()=>ipcRenderer.invoke('candidate:kimi-clear'),
+    test:()=>ipcRenderer.invoke('candidate:kimi-test'),
+    chat:fields=>ipcRenderer.invoke('candidate:kimi-chat',fields),
+    abort:id=>ipcRenderer.invoke('candidate:kimi-abort',id),
+    onEvent:callback=>{const listener=(_,event)=>callback(event);ipcRenderer.on('candidate:kimi-event',listener);return()=>ipcRenderer.removeListener('candidate:kimi-event',listener);}
+  },
+  ready:()=>ipcRenderer.invoke('candidate:ready'),
+  action: (action, fields) => ipcRenderer.invoke('candidate:action', action, fields),
+  select: () => ipcRenderer.invoke('candidate:select'),
+  selectFolders:()=>ipcRenderer.invoke('candidate:select-folders'),
+  drop: files => ipcRenderer.invoke('candidate:stage', Array.from(files, file => webUtils.getPathForFile(file))),
+  send: (peer, selection) => ipcRenderer.invoke('candidate:send', {peer, selection}),
+  openInbox: () => ipcRenderer.invoke('candidate:open-inbox'),
+  drag: start=>ipcRenderer.invoke('candidate:drag',start),
+  toggle: expanded => ipcRenderer.invoke('candidate:toggle', expanded),
+  page: page => ipcRenderer.invoke('candidate:page', page),
+  inputFocus: focused => ipcRenderer.invoke('candidate:input-focus', focused===true),
+  todoDeadlineFocus: focused => ipcRenderer.invoke('candidate:todo-deadline-focus', focused===true),
+  moduleFocus: focused => ipcRenderer.invoke('candidate:module-focus',focused===true),
+  onUpdate: callback => { const listener = (_, state) => callback(state); ipcRenderer.on('candidate:update', listener); return () => ipcRenderer.removeListener('candidate:update', listener); },
+  onNavigate: callback => { const listener=(_,route)=>callback(route);ipcRenderer.on('notchshare:navigate',listener);return()=>ipcRenderer.removeListener('notchshare:navigate',listener); },
+  quit: () => ipcRenderer.invoke('candidate:quit')
+});

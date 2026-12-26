@@ -1,0 +1,39 @@
+// Localized UI catalog for the desktop. Other languages fall back to Chinese.
+import i18n from '../../i18n';
+import {collaborationStrings} from './collaboration-strings';
+export const strings = {
+  declinedHere:'已拒收',declinedByPeer:'对方已拒收',
+  updateCheck:'检查更新',updateStart:'立即重启安装',updateChannel:'更新来源',releasePeer:'已配对的电脑',
+  updateChecked:'上次检查',updateAuto:'关闭主窗口或最小化 1 分钟后，空闲时会自动安装。',updateManual:'准备好后可重启安装。',
+  updateWorking:'请先完成传输、配对或共享操作。',updateDraft:'请先保存或取消编辑。',updateVerified:'已校验',updateAvailable:'可安装',
+  updateAccess:'管理授权',addAccess:'添加授权',checkAccess:'授权已加密保存在本机。也可从配对设备接收已签名的更新。',accessKey:'GitHub 细粒度令牌',
+  accessHelp:'只需为 NotchShare 仓库授予内容读取权限。令牌加密保存在本机，不会发给配对设备。',forgetAccess:'移除本机授权',confirmForget:'确认移除',
+  updateOffline:'等待检查签名版本',updateIdle:'关闭主窗口或最小化 1 分钟后，任务空闲时重启安装。失败时保留上一版。',
+  peerSourceHint:'从已配对设备获取已签名的更新。需要独立下载时，可添加 GitHub 授权。',
+  macUpdates:'通过在线的配对电脑接收已签名的 Mac 版本。也可以在本机添加 GitHub 只读授权，独立获取更新。',
+  forMac:'可向已配对的 Intel Mac 提供签名版本',macMirrorError:'暂时无法为 Mac 获取更新。',
+  wallpaper:'侧栏背景',wallpaperHint:'沿用已选壁纸，可在工具箱的壁纸市场更换。视频仅显示静态预览。',
+  devices:'我的设备',transfer:'文件传输',clip:'剪贴板',todo:'待办',ai:'AI 对话',site:'网站监控',ssh:'SSH 服务器',tools:'工具箱',
+  settings:'设置',general:'通用',look:'外观',island:'灵动岛',layout:'页面管理',sharing:'设备与共享',bell:'通知与提醒',
+  sources:'网站与 SSH',models:'模型与账号',updates:'更新与关于',help:'帮助与反馈',work:'工作区',back:'返回',filter:'搜索设置',noMatch:'没有匹配的设置',
+  close:'关闭',hide:'收起到灵动岛或托盘',minimize:'最小化',zoom:'最大化或还原',loading:'正在连接本机服务…',retry:'重试',confirm:'确认',cancel:'取消',save:'保存',remove:'移除',
+  firstPair:'配对设备',pairs:'管理配对',pair:'添加设备',remote:'远程控制',local:'本机',other:'对端电脑',thisComputer:'本机电脑',
+  platformUnknown:'系统待确认',localLink:'局域网直连',direct:'直连',relay:'中继连接',offline:'对端离线',connected:'在线',paired:'已配对',offlineShort:'离线',choose:'请选择设备',
+  toStart:'打开另一台电脑上的 NotchShare，点击右上角「配对设备」。',startHint:'首次使用',startText:'在两台电脑上核对确认码后，即可发送文件。可在设置中分别管理键鼠、剪贴板和更多工作区页面。',
+  recent:'最近传输',filesEmpty:'还没有传输记录',filesHint:'把文件或文件夹拖到灵动岛，或从「文件传输」中选择。',relayNote:'当前通过中继连接，键鼠共享已暂停。恢复局域网直连后会自动检查。',
+  transferReady:'就绪',keyboard:'键鼠共享',clipboard:'剪贴板',active:'使用中',enabled:'已开启',disabled:'已关闭',pending:'待连接',needPermission:'待授权',available:'可使用',unavailable:'不可用',paused:'已暂停',syncing:'同步中',remoteByRequest:'按需授权',problem:'需要处理',running:'运行中',noData:'暂无数据',
+  fileSelect:'选择文件',folderSelect:'选择文件夹',send:'发送',incoming:'待接收',history:'传输记录',inbox:'打开收件箱',destination:'发送到',dropTitle:'拖入文件或文件夹',dropBlurb:'可一次选择多项，对方确认后开始传输。',dropActive:'松开即可暂存',offerSent:'已发出请求，等待对方确认。',clear:'清除选择',item:'项',folder:'文件夹',emptyIncoming:'暂时没有接收请求',inHint:'收到新请求后，可以选择保存位置或拒绝。',transferFail:'无法暂存所选文件，请检查类型、大小和访问权限。',waiting:'等待对方',receive:'接收并选择位置',decline:'拒绝',stop:'取消传输',pause:'暂停',openItem:'打开接收位置',sentTo:'发送至',receivedFrom:'接收自',yesterday:'昨天',
+  nearby:'附近的电脑',nearbyNote:'确认两台电脑处于同一个局域网，且均已启动 NotchShare。',noNearby:'暂未发现新设备',invite:'通过邀请配对',newInvite:'生成邀请',copy:'复制邀请',copied:'已复制',paste:'粘贴另一台电脑的邀请',join:'加入',pairAsk:'请在两端核对确认码。仅在数字一致且认识对方时确认。',match:'一致，确认配对',mismatch:'拒绝配对',
+  switchPair:'用设备号替换原配对',switchWarn:'此方式会替换原配对。添加第三台电脑请使用附近设备或邀请。',revoke:'解除配对',revokeWarn:'解除后会停止与这台电脑的协作。历史记录保留，再次连接需要重新确认。',revokeQuestion:'确认解除配对',noPeers:'尚未配对',sharedWith:'当前共享对象',chooseTarget:'选择后会暂停键鼠和剪贴板。请为新对象分别开启。',target:'查看设备',usePeer:'切换共享对象',newTarget:'新共享对象',shareNote:'剪贴板与键鼠分别管理，发送文件不会改变共享对象。',
+  clipIntro:'本次运行统计',clipPrivacy:'只展示共享状态和次数，不在此处展示复制的内容。',clipHeld:'在「设置 › 设备与共享」选择目标并开启剪贴板。',sent:'已发送',received:'已接收',ignored:'已略过',macKvm:'在「设备与共享」检查 Mac 权限。',unsupportedRemote:'这台电脑没有可用的远控引擎。',manualRemote:'仅在目标支持时连接，授权由目标设备确认。',macRemote:'可发起远程协助，也可在设置中允许其他电脑请求共享本机桌面。',
+  accountNote:'后台服务未连接。原有资料保留。',temp:'系统钥匙串不可用，当前身份仅本次有效。',savingError:'设置未能保存，请检查用户目录的写入权限。',fallback:'原生灵动岛暂不可用，已改用轻量窗口。',failed:'页面载入失败',quit:'退出 NotchShare',notifications:'通知',navigation:'工作区页面',noHidden:'不显示',show:'显示',hidePage:'隐藏',moveUp:'向上移',moveDown:'向下移',
+  start:'登录系统时启动',startDesc:'随当前用户登录运行，关闭窗口后在后台保持连接。',performance:'后台资源',economy:'节能',balanced:'均衡',graphicsRestart:'图形加速设置将在下次启动时随模式切换。',economyNote:'关闭窗口后空闲 10 秒释放主界面，放慢非实时状态刷新。传输、共享和提醒保持运行。',balancedNote:'保留主窗口 45 秒，方便短时间内反复打开。',showName:'显示设备名称',showNameNote:'在主页和传输列表显示电脑的名称。',collapse:'关闭主窗口',collapseHint:'收起后从灵动岛、系统托盘或快捷键重新打开。',reset:'恢复界面默认值',resetNote:'仅重置外观、页面、通知和自动安装偏好。身份、配对、文件和服务配置不受影响。',
+  theme:'主题',system:'跟随系统',light:'浅色',night:'深色',tone:'强调色',blue:'湖蓝',iris:'鸢尾紫',pine:'松绿',density:'信息密度',normal:'标准',compact:'紧凑',reduce:'减少动画',reduceHint:'节能模式或系统要求减少动画时，自动停用过渡效果。',
+  position:'停靠位置',top:'顶部',left:'左侧',right:'右侧',off:'关闭',hover:'悬停显示详情',hoverHint:'仅在鼠标移入时展示更多状态，点击返回原窗口。',metric:'优先显示',link:'连接质量',activity:'传输活动',reminders:'待处理',screen:'显示器',primary:'主显示器',current:'跟随鼠标所在屏幕',livePreview:'状态预览',previewHint:'预览显示本机当前连接状态。',layoutHint:'固定保留设备、文件和剪贴板。隐藏工作区入口不会删除数据或停用服务。',
+  quiet:'免打扰',quietHint:'暂停系统横幅，保留应用内提醒和需要本人确认的请求。',fileNotices:'文件到达与传输完成',todoNotices:'待办和到期提醒',siteNotices:'网站异常与验证',updateNotices:'新版本就绪',remoteNotices:'配对与远程请求',muted:'已静音的网站',unmute:'恢复提醒',noneMuted:'没有单独静音的网站。',sourceSites:'网站来源',sourceHosts:'SSH 连接',sourceService:'服务与授权',server:'服务器概览',sshHint:'暂无已连接的服务器。可在「设置 › 网站与 SSH」中添加。',
+  autoUpdate:'空闲时自动安装',autoHint:'从 GitHub 正式发布或已配对设备获取签名版本。关闭主窗口或最小化 1 分钟后，空闲时安装，失败后回退。',blocked:'上一次升级失败。同一版本已暂停自动重试。',updateWarning:'私有仓库需要本机只读授权。也可从已配对电脑获取已签名的更新。',credits:'开源许可与鸣谢',upstream:'界面基于 eIsland 开发，原作者 JNTMTMTM 与 pyisland.com。保留 GPL-3.0-or-later 及上游署名。',version:'当前版本',manual:'手动检查',status:'更新状态',private:'本机保存',sensitive:'请勿把令牌、密码或确认码发给他人。',
+  calculator:'计算器',worldClock:'世界时钟',urlFavorites:'网址收藏',wallpaperMarket:'壁纸市场',toolbox:'实用工具',note:'便签',timer:'计时器',setTimer:'开始计时',stopTimer:'暂停计时',resetTimer:'重设',minutes:'分钟',saved:'已保存',notesHint:'便签只保存在本机。',later:'稍后提醒',complete:'完成',due:'待办到期',title:'NotchShare',backToWork:'返回工作区',more:'更多',needsReview:'有新的请求，请在对应页面处理。',inProgress:'操作进行中，请稍候。',resetConfirm:'确认恢复默认设置',unsupported:'当前系统不支持此功能。',attention:'设备请求待确认',closeSettings:'关闭设置',processError:'本机服务暂不可用，请重新打开应用。'
+} as const;
+i18n.addResourceBundle('zh-CN','desktop',{...strings,...collaborationStrings('zh-CN')},true,true);
+i18n.addResourceBundle('en-US','desktop',collaborationStrings('en-US'),true,true);
+export const t=(key:string):string=>String(i18n.t(key,{ns:'desktop',defaultValue:strings[key as keyof typeof strings]??key}));

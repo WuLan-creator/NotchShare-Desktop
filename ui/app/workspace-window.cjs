@@ -1,0 +1,294 @@
+'use strict';
+const {app,BrowserWindow,Menu,Tray,nativeImage,ipcMain,screen,globalShortcut}=require('electron');
+const path=require('node:path'),fs=require('node:fs');
+const {Preferences,WindowActivity,compact}=require('./workspace-settings.cjs');
+const {Island}=require('./workspace-island.cjs');
+const {isStudio,isTrial}=require('./island-studio/mode.cjs');
+const zh={peek:'显示并移动灵动岛',show:'打开 NotchShare',exit:'退出 NotchShare',title:'NotchShare',
+  failure:'启动未完成。请检查系统钥匙串和用户目录是否可用。原有数据已保留。',
+  key:'系统钥匙串暂不可用。请先登录并解锁钥匙串，再打开 NotchShare。',
+  interrupted:'主界面已关闭，请从托盘重新打开。后台服务仍在运行。'};
+const en={peek:'Show and move island',show:'Open NotchShare',exit:'Quit NotchShare',title:'NotchShare',
+  failure:'Unable to start. Check the system key store and profile permissions. Your data has been preserved.',
+  key:'Unlock your system key store and reopen NotchShare.',
+  interrupted:'Reopen the window from the tray. Services are still running.'};
+const labels=()=>/^zh/i.test(app.getLocale())?zh:en;
+function failureMessage(error){return error?.message==='key_store_unavailable'?labels().key:labels().failure;}
+// A loaded HTML file can still have a single-colour compositor surface.
+// Sample just this window, in memory, once when the trial creates the desktop.
+function painted(image){
+  if(image.isEmpty())return false;
+  const pixels=image.resize({width:96,height:64}).toBitmap();
+  let min=765,max=0;
+  for(let i=0;i<pixels.length;i+=4){
+    if(pixels[i+3]<220)continue;
+    const light=pixels[i]+pixels[i+1]+pixels[i+2];
+    min=Math.min(min,light);max=Math.max(max,light);
+    if(max-min>80)return true;
+  }
+  return false;
+}
+function showDesktop(win,windowsTrial){
+  if(win.isMinimized())win.restore();
+  win.show();
+  // A Windows process started with SW_HIDE can lose its first show request.
+  // A painted webContents does not guarantee that the native window is visible.
+  if(windowsTrial&&!win.isVisible()&&!win.isMinimized()){
+    win.hide();
+    win.show();
+  }
+  win.focus();
+}
+function image(size=32){
+  // Original blue N. BGRA native bitmap works without a DOM or external font.
+  const pixels=Buffer.alloc(size*size*4);
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+    const x=i/size,y=j/size,dx=Math.max(0,Math.abs(x-.5)-.22),dy=Math.max(0,Math.abs(y-.5)-.22);
+    if(dx*dx+dy*dy>.27*.27)continue;
+    const t=j*size*4+i*4;
+    const n=y>=.21&&y<=.79&&(Math.abs(x-.27)<.07||Math.abs(x-.73)<.07||Math.abs(y-1.18*x+.09)<.11&&x>.27&&x<.73);
+    pixels.set(n?[255,255,255,255]:[246,123-Math.round(y*50),40,255],t);
+  }
+  return nativeImage.createFromBitmap(pixels,{width:size,height:size});
+}
+function create({out,test,changed}){
+  const dir=app.getPath('userData'),prefs=new Preferences(dir);
+  const hidden=test&&process.env.NOTCH_QA_HIDDEN==='1',mac=process.platform==='darwin';
+  const testRelease=hidden&&process.env.NOTCH_QA_RELEASE==='1';
+  const first=prefs.first,background=process.env.NOTCH_BACKGROUND==='1'||!!process.env.NOTCH_UPDATE_HEALTH_FILE||(!test&&!first&&mac&&app.getLoginItemSettings().wasOpenedAtLogin);
+  if(first&&!test)try{prefs.save({});}catch{prefs.error='storage_error';}
+  let win=null,tray,island,services,updateWindow=()=>{},isReady=false,disposed=false,quitting=false;
+  let editing=false,held=false,lastState,lastBounds,queued={},closeTimer,creating,pendingDrop=null,hiddenRoute,acknowledge;
+  const activity=new WindowActivity();
+  const send=(channel,data)=>{if(win&&!win.isDestroyed()&&isReady)win.webContents.send(channel,data);};
+  const visible=()=>!!win&&!win.isDestroyed()&&(activity.mode==='active'||(win.isVisible()&&!win.isMinimized()));
+  const noteWindow=value=>{win=value;changed(value);updateWindow(value);};
+  const releaseAfterIdle=()=>{
+    clearTimeout(closeTimer);
+    if(disposed||quitting||(hidden&&!testRelease)||!win||!activity.releasable||visible()||editing||held)return;
+    closeTimer=setTimeout(()=>{
+      if(!win||win.isDestroyed()||!activity.releasable||visible()||editing||held||pendingDrop||creating||quitting)return;
+      lastBounds=win.getNormalBounds();
+      win.destroy();
+    },testRelease?750:prefs.value.workload==='economy'?10000:45000);
+    closeTimer.unref();
+  };
+  const hide=()=>{
+    if(!win||win.isDestroyed())return;
+    if(mac&&win.isFullScreen()){win.once('leave-full-screen',hide);win.setFullScreen(false);return;}
+    win.hide();activity.hide();releaseAfterIdle();
+  };
+  const flush=()=>{
+    if(!isReady||acknowledge)return;
+    if(Object.keys(queued).length){send('notchshare:navigate',queued);queued={};}
+    if(pendingDrop&&services){
+      try{send('notchshare:navigate',{page:'files',view:'drop',selection:services.stage(pendingDrop)});}
+      catch{send('notchshare:navigate',{page:'files',view:'drop',dropFailed:true});}
+      pendingDrop=null;
+    }
+  };
+  const ready=()=>{
+    isReady=true;
+    if(acknowledge)acknowledge();
+    else flush();
+  };
+  async function renderDesktop(current){
+    const trial=path.join(__dirname,process.platform==='win32'?'../eisland/out/renderer':'../trial-renderer','html/Workspace.html');
+    const file=isTrial()&&workspace.studio&&fs.existsSync(trial)
+      ?trial:path.join(out,'renderer/html/Workspace.html');
+    if(!workspace.studio||process.platform!=='win32')return current.loadFile(file);
+    // The v102 renderer signals workspace_ready only after its preload and
+    // authenticated state have mounted. Do not display the empty native frame
+    // or deliver pending routes to a renderer that may have to be recreated.
+    const wc=current.webContents;
+    for(let attempt=0;attempt<2;attempt++){
+      isReady=false;
+      let timeout;
+      const mounted=new Promise(resolve=>{acknowledge=resolve;});
+      try{
+        await current.loadFile(file);
+        timeout=setTimeout(acknowledge,3000);
+        await mounted;
+        if(current.isDestroyed())return;
+        for(let pass=0;pass<3;pass++){
+          wc.invalidate();
+          const image=await wc.capturePage(undefined,{stayHidden:true});
+          if(current.isDestroyed()||painted(image))return;
+          await new Promise(resolve=>setTimeout(resolve,100));
+        }
+      }finally{
+        clearTimeout(timeout);
+        acknowledge=undefined;
+      }
+    }
+    throw Error('workspace_blank_frame');
+  }
+  async function load(){
+    if(creating)return creating;
+    if(win&&!win.isDestroyed())return;
+    const area=screen.getPrimaryDisplay().workArea;
+    const b=lastBounds&&screen.getAllDisplays().some(d=>d.workArea.x<=lastBounds.x+60&&d.workArea.x+d.workArea.width>=lastBounds.x+60&&d.workArea.y<=lastBounds.y+22&&d.workArea.y+d.workArea.height>=lastBounds.y+22)?lastBounds:
+      {width:Math.min(1080,area.width),height:Math.min(710,area.height)};
+    const current=new BrowserWindow({...b,title:labels().title,show:false,autoHideMenuBar:true,
+      minWidth:Math.min(760,area.width),minHeight:Math.min(520,area.height),icon:image(64),frame:mac,
+      ...(mac?{titleBarStyle:'hiddenInset',trafficLightPosition:{x:19,y:15}}:{}),
+      backgroundColor:'#edf4fd',webPreferences:{preload:path.join(out,'preload/index.js'),sandbox:true,
+        contextIsolation:true,nodeIntegration:false,webSecurity:true,backgroundThrottling:!hidden||testRelease,devTools:test}});
+    noteWindow(current);isReady=false;
+    if(!mac)current.setMenu(null);
+    current.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+    current.webContents.on('will-navigate',e=>e.preventDefault());
+    current.webContents.on('will-attach-webview',e=>e.preventDefault());
+    current.webContents.on('render-process-gone',()=>{if(!current.isDestroyed())current.destroy();});
+    current.on('close',e=>{if(!quitting){e.preventDefault();hide();}});
+    current.on('minimize',()=>{
+      if(current===win){clearTimeout(closeTimer);activity.minimize();}
+    });
+    const foreground=()=>{if(current===win){clearTimeout(closeTimer);activity.foreground();}};
+    current.on('restore',foreground);
+    current.on('show',()=>{if(!current.isMinimized())foreground();});
+    current.on('closed',()=>{
+      if(current!==win)return;
+      acknowledge?.();
+      noteWindow(null);isReady=false;editing=false;
+      if(!Object.keys(queued).length&&hiddenRoute)queued={...hiddenRoute};
+    });
+    if(!mac)current.webContents.on('before-input-event',(event,key)=>{
+      if(key.type==='keyDown'&&key.alt&&key.key==='F4'){event.preventDefault();hide();}
+    });
+    creating=renderDesktop(current).catch(error=>{
+      // A failed load must not leave a reusable but permanently blank window.
+      if(!current.isDestroyed())current.destroy();
+      throw error;
+    }).finally(()=>{creating=undefined;});
+    return creating;
+  }
+  async function show(route={}){
+    if(disposed||quitting)return;
+    if(route.close){hide();return;}
+    if(route.activate===false){
+      if(!visible()||editing||held)return;
+      // Passive attention is represented by a badge, never a navigation.
+      return;
+    }
+    clearTimeout(closeTimer);activity.foreground();
+    if(route.page||route.view)queued={...route};
+    await load();
+    if(!win||win.isDestroyed())return;
+    if(!hidden){
+      showDesktop(win,workspace.studio&&process.platform==='win32');
+      if(workspace.studio)win.webContents.invalidate();
+    }
+    flush();
+  }
+  const open=route=>void show(route).catch(()=>{if(tray)tray.setToolTip(labels().interrupted);});
+  const handleDrop=files=>{
+    if(!Array.isArray(files)||files.length===0||files.length>64||!files.every(f=>typeof f==='string'&&path.isAbsolute(f)))return;
+    pendingDrop=files;open({page:'files',view:'files',activate:true});
+  };
+  const refresh=()=>{
+    if(!lastState)return;
+    workspace.studio?.update(lastState);
+    island?.update(compact(lastState,prefs.value));
+  };
+  const setIsland=(value)=>{
+    const next=prefs.save(value);
+    island?.configure(next);
+    if(lastState)lastState.workspace={...next,error:prefs.error||island?.error||'',platform:process.platform};
+    refresh();
+  };
+  const showIsland=()=>{
+    if(workspace.studio){workspace.studio.peek();return true;}
+    if(prefs.value.dock==='off')setIsland({dock:'top'});
+    island?.peek();
+    return true;
+  };
+  const onReady=e=>{
+    if(!win||win.isDestroyed()||e.sender!==win.webContents||e.senderFrame!==e.sender.mainFrame)return;
+    ready();
+  };
+  const workspace={
+    bind(fn){updateWindow=fn;fn(win);},
+    get preferences(){return prefs.value;},
+    visible,editing:()=>editing||!!pendingDrop||!!creating||!!workspace.studio?.busy,
+    idle:()=>!visible()&&activity.idle(),
+    get economy(){return prefs.value.workload==='economy';},
+    onState(state){lastState=state;state.workspace={...prefs.value,error:prefs.error||island?.error||'',platform:process.platform};refresh();},
+    allowed(kind){return !prefs.value.quiet&&prefs.value[kind]!==false;},
+    action(action,fields){
+      switch(action){
+        case 'workspace_ready':ready();return true;
+        case 'workspace_get':return {...prefs.value,platform:process.platform,error:prefs.error||island?.error||''};
+        case 'workspace_show_island':return showIsland();
+        case 'workspace_settings':case 'workspace_reset':{
+          const previous=prefs.value,value=prefs.save(fields,action==='workspace_reset');
+          if(value.dock!==previous.dock||value.monitor!==previous.monitor||value.autoHide!==previous.autoHide||value.placement!==previous.placement)island?.configure(value);
+          if(lastState)lastState.workspace={...value,error:prefs.error||island?.error||'',platform:process.platform};
+          refresh();
+          return {...value,platform:process.platform};
+        }
+        case 'workspace_editing':editing=fields.busy===true;if(!editing)releaseAfterIdle();return true;
+        case 'workspace_route':
+          if(['devices','transfer','clip','todo','ai','site','ssh','tools'].includes(fields.page))hiddenRoute={page:fields.page,view:'restore'};
+          return true;
+        case 'workspace_minimize':win?.minimize();return true;
+        case 'workspace_zoom':if(win?.isMaximized())win.unmaximize();else win?.maximize();return true;
+        case 'workspace_hide':hide();return true;
+        default:throw Error('unknown_action');
+      }
+    },
+  };
+  const restore=()=>open({activate:true});
+  async function start(runtime){
+    if(isStudio()&&['win32','darwin','linux'].includes(process.platform)){
+      workspace.studio=require('./island-studio/link.cjs').createLive({open,allowed:workspace.allowed,qa:test});
+    }
+    app.on('window-all-closed',()=>{});
+    app.on('before-quit',()=>{quitting=true;});
+    app.on('activate',restore);
+    app.on('second-instance',restore);
+    ipcMain.on('notchshare:workspace-ready',onReady);
+    if(!test){
+      tray=new Tray(image(mac?18:32));
+      tray.setToolTip(labels().title+(isTrial()?' · 灵动岛试用':''));
+      const items=[{label:labels().show,click:restore},{label:labels().peek,click:()=>{try{showIsland();}catch{restore();}}},{type:'separator'},{label:labels().exit,click:()=>app.quit()}];
+      const menu=Menu.buildFromTemplate(items);
+      if(mac){
+        tray.setContextMenu(menu);
+        Menu.setApplicationMenu(Menu.buildFromTemplate([{label:labels().title,submenu:[{label:labels().show,click:restore},{role:'hide'},{role:'quit'}]},{role:'editMenu'},{role:'windowMenu'}]));
+      }else{
+        tray.setContextMenu(menu);tray.on('click',restore);
+      }
+      globalShortcut.register('CommandOrControl+Alt+Shift+N',restore);
+      if(!workspace.studio) island=new Island({move:setIsland,open:mode=>{
+        if(mode==='files')open({page:'files',view:'incoming',activate:true});
+        else if(mode==='remote')open({page:'devices',view:'remote',activate:true});
+        else restore();
+      },drop:handleDrop});
+      island?.configure(prefs.value);
+    }
+    // Start the renderer and core together. A health-check launch stays hidden
+    // until the real renderer acknowledges both its preload and the backend.
+    // The trial starts on the strip. Defer all desktop rendering and its GPU
+    // surfaces until the user actually opens a desktop page.
+    const lazyDesktop=workspace.studio&&background&&!process.env.NOTCH_UPDATE_HEALTH_FILE;
+    const loading=lazyDesktop?Promise.resolve():load();
+    const starting=runtime.start({window:win,workspace,open,test,
+      hold:value=>{held=value;if(!value)releaseAfterIdle();},quit:()=>app.quit()});
+    [services]=await Promise.all([starting,loading]);
+    if(workspace.studio) await workspace.studio.start();
+    if(!background&&!hidden)restore();
+    else if(!win)activity.hide();
+    else if(!hidden&&!win.isVisible()&&!win.isMinimized()){activity.hide();releaseAfterIdle();}
+    flush();
+    const stop=services.stop;
+    return {...services,stop:async()=>{
+      disposed=true;quitting=true;clearTimeout(closeTimer);
+      ipcMain.removeListener('notchshare:workspace-ready',onReady);
+      workspace.studio?.close();island?.close();tray?.destroy();if(!test)globalShortcut.unregister('CommandOrControl+Alt+Shift+N');
+      await stop();
+    }};
+  }
+  return {start};
+}
+module.exports={create,failureMessage,showDesktop};

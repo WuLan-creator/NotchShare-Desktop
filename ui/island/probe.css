@@ -1,0 +1,15 @@
+:root { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; color: #f5f5f7; color-scheme: dark; }
+* { box-sizing: border-box; } body { margin: 0; background: transparent; }
+#root { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: flex-start; }
+main { flex-shrink: 0; background: #0b0b0df2; border-radius: 16px; overflow: hidden; }
+main.expanded { border-radius: 20px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: transparent; }
+button:focus-visible { outline: 2px solid #0a84ff; outline-offset: -3px; }
+.pill { width: 100%; height: 32px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: #0a84ff; }
+section { padding: 12px 24px 20px; } h1 { font-size: 18px; margin: 0 0 12px; }
+p, dt { font-size: 13px; color: #a1a1aa; } dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+dd { margin: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+section button { padding: 8px 16px; border-radius: 12px; background: #232326; }
+@keyframes breathe { 50% { opacity: .45; transform: scale(.85); } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }

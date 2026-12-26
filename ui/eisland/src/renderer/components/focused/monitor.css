@@ -1,0 +1,27 @@
+/* Use the existing settings palette and spacing at either sidebar width. */
+.monitor-panel, .monitor-setup {min-width:0;overflow-wrap:anywhere}
+.monitor-controls,.monitor-choices {border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}
+.monitor-controls label {display:grid;gap:4px;font-size:12px}
+.monitor-controls .monitor-choices label {display:flex;align-items:center;gap:6px}
+.monitor-controls button,.monitor-brief button {justify-self:start}
+.monitor-controls legend {padding:0;font-size:12px}
+.monitor-preview {border-block:1px solid rgba(var(--color-text-rgb),.12);padding:8px 0}
+.monitor-readings {list-style:none;padding:0;margin:6px 0}
+.monitor-readings li {display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;padding:4px 0;font-size:12px}
+.monitor-readings li small {flex-basis:100%}
+.monitor-readings li[data-state=critical] strong {color:var(--color-error,#e77272)}
+.monitor-readings li[data-state=warning] strong {color:var(--color-warning,#e4b56e)}
+.monitor-brief {margin-top:10px}
+.monitor-brief pre {font:11px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+
+
+.monitor-quick-actions {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 6px}
+.monitor-panel .monitor-quick-actions button {background:rgba(var(--color-text-rgb),.09);padding:6px 10px;border-radius:8px}
+.monitor-setup {margin:10px 0;display:grid}
+.monitor-brief {margin:3px 0}
+.monitor-panel [data-monitor-add-source] {margin:5px}
+.monitor-setup > p {margin:0}
+.monitor-readings li {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline}
+.monitor-separator {opacity:.5}
+.monitor-value {padding:1px 7px;border-radius:6px;background:rgba(var(--color-text-rgb),.09);font-weight:600;font-variant-numeric:tabular-nums}
+.monitor-readings li small {grid-column:1/-1}

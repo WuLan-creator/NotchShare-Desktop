@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {"paths":{"@notchshare/*":["../island/*"]}},
+  "include": ["src/renderer/components/states/maxExpand/components/notchShare/**/*", "src/renderer/assets.d.ts"],
+  "exclude": []
+}

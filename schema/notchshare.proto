@@ -1,0 +1,33 @@
+syntax = "proto3";
+package notchshare.v1;
+
+// M0 draft: not a negotiated or implemented product protocol yet.
+// Unknown fields are ignored. Unknown action types are rejected by the receiver.
+enum Platform { PLATFORM_UNSPECIFIED = 0; WINDOWS = 1; LINUX = 2; MACOS = 3; }
+enum DeviceRole { ROLE_UNSPECIFIED = 0; HOST = 1; CONTROLLER = 2; FULL = 3; }
+enum IdentityScope { SCOPE_UNSPECIFIED = 0; USER = 1; MACHINE = 2; }
+message DeviceIdentity {
+  bytes public_key_ed25519 = 1;
+  string device_id = 2;
+  Platform platform = 3;
+  DeviceRole role = 4;
+  IdentityScope scope = 5;
+  repeated string capability_ids = 6;
+}
+message Envelope {
+  uint32 protocol_version = 1;
+  string request_id = 2;
+  uint64 deadline_unix_ms = 3;
+  uint64 sequence = 4;
+  oneof payload {
+    Capabilities capabilities = 10;
+    Action action = 11;
+    ActionResult result = 12;
+    Event event = 13;
+  }
+}
+message Capabilities { uint32 ipc_version = 1; repeated string supported_actions = 2; }
+message Action { string module_id = 1; string type = 2; bytes payload = 3; }
+message ActionResult { string request_id = 1; string error_code = 2; bytes payload = 3; }
+message Event { string topic = 1; string module_id = 2; uint64 sequence = 3; bytes payload = 4; }
+message UpdateTarget { Platform platform = 1; string architecture = 2; DeviceRole role = 3; }

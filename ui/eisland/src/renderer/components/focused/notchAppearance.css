@@ -1,0 +1,48 @@
+.island-shell[class*="notch-side-"] {
+  --notch-control-bg:#454057;
+  --notch-control-hover:#58506d;
+  --notch-control-border:#bcb4d0;
+  --notch-control-ink:#fbf9ff;
+  --notch-control-primary:#e7dff8;
+  --notch-control-primary-hover:#f8f4ff;
+  --notch-control-primary-ink:#282238;
+  --notch-control-focus:#f1e9ff;
+  --notch-control-radius:10px;
+  --notch-control-motion:240ms cubic-bezier(.2,.8,.2,1);
+}
+
+.notch-retained-pages :is(button.settings-button,.settings-action-btn,.settings-ai-workspace-add-btn,.max-expand-chat-send,.expand-todo-add,.expand-todo-sub-add-btn,.ssh-page button,.wi-pair-form [data-pair-submit],.wi-pair-dialog button) {
+  min-height:30px;
+  padding:4px 10px;
+  border:1px solid var(--notch-control-border);
+  border-radius:var(--notch-control-radius);
+  background:var(--notch-control-bg);
+  color:var(--notch-control-ink);
+  font:600 13px/1.35 var(--island-ui-font);
+  cursor:pointer;
+}
+
+.notch-retained-pages :is(button.settings-button,.settings-action-btn,.settings-ai-workspace-add-btn,.max-expand-chat-send,.expand-todo-add,.expand-todo-sub-add-btn,.ssh-page button,.wi-pair-form [data-pair-submit],.wi-pair-dialog button):enabled:hover {
+  background:var(--notch-control-hover);
+}
+
+.notch-retained-pages :is(button.settings-button.primary,.settings-ai-workspace-add-btn,.max-expand-chat-send:not(.max-expand-chat-session-toggle,[data-chat-model-trigger]),.expand-todo-add,.expand-todo-sub-add-btn,[data-website-connect],[data-wallpaper-apply],[data-pair-submit],[data-pair-accept],[data-ssh-inspect],[data-ssh-trust]):enabled {
+  background:var(--notch-control-primary);
+  border-color:var(--notch-control-primary);
+  color:var(--notch-control-primary-ink);
+}
+
+.notch-retained-pages :is(button.settings-button.primary,.settings-ai-workspace-add-btn,.max-expand-chat-send:not(.max-expand-chat-session-toggle,[data-chat-model-trigger]),.expand-todo-add,.expand-todo-sub-add-btn,[data-website-connect],[data-wallpaper-apply],[data-pair-submit],[data-pair-accept],[data-ssh-inspect],[data-ssh-trust]):enabled:hover {
+  background:var(--notch-control-primary-hover);
+}
+
+.notch-retained-pages :is(button.settings-button,.settings-action-btn,.settings-ai-workspace-add-btn,.max-expand-chat-send,.expand-todo-add,.expand-todo-sub-add-btn,.ssh-page button,.wi-pair-form [data-pair-submit],.wi-pair-dialog button):disabled {
+  opacity:.56;
+  cursor:not-allowed;
+}
+
+.notch-retained-pages :is(button.settings-button,.settings-action-btn,.settings-ai-workspace-add-btn,.max-expand-chat-send,.expand-todo-add,.expand-todo-sub-add-btn,.ssh-page button,.wi-pair-form [data-pair-submit],.wi-pair-dialog button):focus-visible,
+.notch-retained-pages .wi-nav button:focus-visible {
+  outline:2px solid var(--notch-control-focus);
+  outline-offset:-2px;
+}

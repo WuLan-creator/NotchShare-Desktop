@@ -1,0 +1,61 @@
+/* This page may be loaded before any other pane. All form controls are local. */
+.ssh-page.max-expand-settings-panel {
+  --ssh-ink:#faf9ff;--ssh-muted:#dddbe9;--ssh-edge:#aba5bc;--ssh-field:#302f43;
+  min-height:0;min-width:0;gap:10px;padding:14px 16px;
+  color:var(--ssh-ink);font:400 13px/1.45 var(--island-ui-font);
+  overflow-wrap:anywhere;container-type:inline-size;color-scheme:dark
+}
+.ssh-page h2,.ssh-page h3,.ssh-page p,.ssh-page dl,.ssh-page dd {margin:0}
+.ssh-page .ssh-heading h2 {font-family:inherit;font-size:16px;font-weight:600;line-height:1.35}
+.ssh-page h3 {font:inherit;font-weight:600}
+.ssh-page :is(p,small,summary,label,button,input,select,code,table,dt,dd) {font-family:inherit;font-size:13px;line-height:1.45}
+.ssh-page :is(input,button,select) {box-sizing:border-box;min-width:0;min-height:35px;border:1px solid var(--ssh-edge);border-radius:8px;color:var(--ssh-ink);font:inherit}
+.ssh-page :is(input,select) {width:100%;padding:6px 10px;background:var(--ssh-field);color-scheme:dark;caret-color:white}
+.ssh-page input::placeholder {color:#cbc7da;opacity:1}
+.ssh-page select:hover {background:#55526a;border-color:#e5e1f1}
+.ssh-page :is(button,summary,select):focus-visible,.ssh-page input:focus {outline:2px solid #e2dafa;outline-offset:2px}
+.ssh-setup {display:grid;gap:12px}
+.ssh-setup .ssh-intro,.ssh-page details p {color:var(--ssh-muted)}
+.ssh-page .settings-card {gap:8px}
+.ssh-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ssh-actions label {flex:1;min-width:120px}
+.ssh-fields {min-inline-size:0;border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ssh-fields label,.ssh-key-field,.ssh-actions label {min-width:0;display:grid;gap:4px;align-content:start;font-weight:500}
+.ssh-host-field {grid-column:span 5}.ssh-port-field {grid-column:span 1}
+.ssh-user-field,.ssh-key-field {grid-column:span 3}
+.ssh-fields .ssh-key-field button {width:100%;display:flex;gap:8px;justify-content:flex-start;align-items:center}
+.ssh-key-field svg {flex:none}.ssh-key-field button span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ssh-trust,.ssh-footer,.ssh-fields>[data-ssh-close-setup] {grid-column:1/-1}
+.ssh-footer {display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid #ffffff33}
+.ssh-footer details {flex:1;min-width:0}.ssh-footer summary {width:fit-content;padding:8px 0;cursor:pointer;color:var(--ssh-muted)}
+.ssh-footer details p {margin:3px 0 8px}
+.ssh-footer button {flex:none}
+.ssh-fields>[data-ssh-close-setup] {justify-self:start}
+@container (max-width:420px) {
+  .ssh-page .ssh-fields {gap:9px}
+  .ssh-host-field {grid-column:span 4}.ssh-port-field {grid-column:span 2}
+}
+.ssh-trust {display:grid;gap:6px;min-width:0}
+.ssh-trust code,.ssh-results {user-select:text}
+.ssh-results {display:grid;gap:9px;font-variant-numeric:tabular-nums}
+.ssh-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.ssh-metrics>div {padding:6px 8px;border-radius:8px;background:rgba(var(--color-text-rgb),.06)}
+.ssh-metrics dt,.ssh-page .ssh-actions span {font-size:13px}
+.ssh-metrics dd {font-size:13px;font-weight:600}
+.ssh-results table {width:100%;font-size:13px;border-collapse:collapse}
+.ssh-results th,.ssh-results td {text-align:start;padding:4px 6px;border-bottom:1px solid rgba(var(--color-text-rgb),.12)}
+.ssh-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.ssh-page .ssh-dialog {
+  box-sizing:border-box;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 20px);
+  margin:auto;padding:14px 16px;border:1px solid var(--ssh-edge);border-radius:12px;
+  color:var(--ssh-ink);background:#252536;overflow:auto;overscroll-behavior:contain
+}
+.ssh-dialog::backdrop {background:rgba(12,12,20,.58)}
+.ssh-dialog-heading {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ssh-page .ssh-dialog-heading h2 {margin:0;font-family:inherit;font-size:16px;font-weight:600;line-height:1.35}
+
+.ssh-page .ssh-empty-state {
+  flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;text-align:center
+}

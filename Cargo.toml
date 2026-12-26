@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/notch-engines", "crates/notch-net", "crates/notch-modules", "crates/notch-server-agent"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
