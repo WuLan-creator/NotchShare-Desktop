@@ -2,7 +2,7 @@
 
 ## 安装前核验
 
-请从 [GitHub Releases](https://github.com/WuLan-creator/NotchShare-Desktop/releases) 取得对应版本的安装包、`SHA256SUMS` 和 `SHA256SUMS.sig`。Windows 首发程序未作 Authenticode 签名，macOS Intel 版使用 ad hoc 签名且未公证。GitHub 上提供的发行签名用于验证文件完整性，不代表操作系统已信任发布者。
+请从 [GitHub Releases](https://github.com/WuLan-creator/NotchShare-OSS/releases) 取得对应版本的安装包、`SHA256SUMS` 和 `SHA256SUMS.sig`。Windows 首发程序未作 Authenticode 签名，macOS Intel 版使用 ad hoc 签名且未公证。GitHub 上提供的发行签名用于验证文件完整性，不代表操作系统已信任发布者。
 
 尽量从独立的可信渠道核实 `tools/public/release-public.pem`。v108 公钥文件的 SHA-256 指纹为 `472ba90b712a5eb14c2ee3a5588c258280c498032a568651e0ec999ec4e8bd3e`。签名文件为原始二进制。将二者与校验文件放在同一目录，使用支持 Ed25519 的 OpenSSL 3 校验。
 

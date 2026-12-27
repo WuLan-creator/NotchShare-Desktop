@@ -12,7 +12,7 @@ Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
 
 The 2026-12-27 NotchShare Desktop distribution modifies the shell, preferences, renderer, input handling, localization, collaboration, web status, reminders and update behavior. It includes a new interactive island. Public builds use original generated sound effects and omit bundled provider access tokens. This project is independent of the upstream authors. Preserve the attribution in source, README and user-visible legal notices when redistributing a modified build.
 
-Corresponding source and build instructions for each release are provided alongside the binaries at the [release tag](https://github.com/WuLan-creator/NotchShare-Desktop/releases), including the interface, native helpers and build scripts. Use [your own release key](docs/build.md) when distributing your builds. The keys for official builds are not required to build or run a modification.
+Corresponding source and build instructions for each release are provided alongside the binaries at the [release tag](https://github.com/WuLan-creator/NotchShare-OSS/releases), including the interface, native helpers and build scripts. Use [your own release key](docs/build.md) when distributing your builds. The keys for official builds are not required to build or run a modification.
 
 ## Components
 

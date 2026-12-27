@@ -164,7 +164,7 @@ async function start({window:win,open=()=>{},hold=()=>{},quit=()=>app.quit(),dir
    if(locks.size||clip?.locked)throw Error('site_unavailable');
    switch(action){
     case 'site_v2_import':if(!island&&invitations&&awakeUI()&&win.isVisible())return invitations.connect();break;
-    case 'site_v2_help':if(!island)return shell.openExternal('https://github.com/WuLan-creator/NotchShare-Desktop/blob/main/docs/website.md');break;
+    case 'site_v2_help':if(!island)return shell.openExternal('https://github.com/WuLan-creator/NotchShare-OSS/blob/main/docs/website.md');break;
     case 'site_v2_preview':if(!island)return siteCenter.preview(fields);break;
     case 'site_v2_save':if(!island)return siteCenter.save(fields);break;
     case 'site_v2_remove':if(!island)return siteCenter.remove(fields);break;

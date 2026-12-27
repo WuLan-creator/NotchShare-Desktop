@@ -6,7 +6,7 @@ const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { verify, verifyFile } = require('../../ui/updater/common.cjs');
 
-const REPOSITORY = 'WuLan-creator/NotchShare-Desktop';
+const REPOSITORY = 'WuLan-creator/NotchShare-OSS';
 const API = 'https://api.github.com/repos/' + REPOSITORY;
 const UPLOAD = 'https://uploads.github.com/repos/' + REPOSITORY;
 

@@ -2,7 +2,7 @@
 
 **在一块键盘、几台电脑和你的在线服务之间，少切几次窗口。**
 
-[English](README.en.md) · [下载](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest) · [设备连接](docs/connections.md) · [接入自己的网站](docs/website.md) · [本地构建](docs/build.md) · [报告问题](https://github.com/WuLan-creator/NotchShare-Desktop/issues)
+[English](README.en.md) · [下载](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest) · [设备连接](docs/connections.md) · [接入自己的网站](docs/website.md) · [本地构建](docs/build.md) · [报告问题](https://github.com/WuLan-creator/NotchShare-OSS/issues)
 
 把电脑按真实位置摆好，鼠标可以从 Windows 穿过 UOS，移到 Mac。复制一张截图，在另一台电脑粘贴。网站上有需要人处理的事，顶部的灵动岛会展开，允许你看图、填写或确认。桌面客户端负责连接、权限和完整记录。
 
@@ -12,13 +12,19 @@
 
 | 系统 | 安装包 | 怎么用 |
 | --- | --- | --- |
-| Windows x64 | [下载安装程序](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/NotchShare-Windows-x64-Setup.exe) | 安装到当前用户目录，从开始菜单打开。 |
-| macOS Intel x64 | [下载应用 ZIP](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/NotchShare-macOS-Intel.zip) | 解压后将应用拖到「应用程序」。按实际使用的功能授予辅助功能、输入监控或屏幕录制权限。 |
-| UOS / Debian amd64 | [下载 DEB](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/notchshare-uos-amd64.deb) | 使用系统安装器，或在下载目录执行 `sudo apt install ./notchshare-uos-amd64.deb`。桌面控制使用 X11。 |
+| Windows x64 | [下载安装程序](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/NotchShare-Windows-x64-Setup.exe) | 安装到当前用户目录，从开始菜单打开。 |
+| macOS Intel x64 | [下载应用 ZIP](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/NotchShare-macOS-Intel.zip) | 解压后将应用拖到「应用程序」。按实际使用的功能授予辅助功能、输入监控或屏幕录制权限。 |
+| UOS / Debian amd64 | [下载 DEB](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/notchshare-uos-amd64.deb) | 使用系统安装器，或在下载目录执行 `sudo apt install ./notchshare-uos-amd64.deb`。桌面控制使用 X11。 |
 
-[校验文件](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/SHA256SUMS) · [发行记录](CHANGELOG.md) · [安装限制和验证方法](SECURITY.md)
+[校验文件](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/SHA256SUMS) · [发行记录](CHANGELOG.md) · [安装限制和验证方法](SECURITY.md)
 
-首发提供 x64 架构。Windows 安装器暂未使用 Authenticode 签名，Mac 包使用临时签名，尚未通过 Apple 公证。操作系统可能阻止安装。请先核对来源和文件摘要，保留系统安全保护。需要 ARM 原生版或受公司策略管理时，请先查看[构建说明](docs/build.md)。公开版使用独立资料目录。首次使用需重新添加设备和网站，请避免同时启动两个版本。
+首发提供 x64 架构。Windows 安装器暂未使用 Authenticode 签名，Mac 包使用临时签名，尚未通过 Apple 公证。操作系统可能阻止安装。请先核对来源和文件摘要，保留系统安全保护。需要 ARM 原生版或受公司策略管理时，请先查看[构建说明](docs/build.md)。公开版使用独立资料目录。请避免同时运行不同发行通道的客户端。
+
+### 第一次打开
+
+从顶部的灵动岛或系统托盘打开桌面客户端。想显示待办、网站监控等页面，可在 **设置 → 页面管理** 中打开并调整顺序。只想试试网站提醒，可以先用[本机示例](docs/website.md)模拟故障、恢复和审批。
+
+**已安装公开版 v108？** 保持自动更新开启，或在设置中检查更新。v109 沿用原签名公钥和资料目录，升级后从本仓库获取新版本。无需卸载，也无需重新配对。遇到网络问题时，可在上表下载同一平台的安装包覆盖安装。
 
 ## 三种连接方式
 

@@ -1,6 +1,6 @@
 # 从源码构建 NotchShare Desktop
 
-发布源码和签名更新包按同一版本标记。先使用干净的 Git 工作区。下文中 `108` 是例子，后续发版需单调递增。构建前审查第三方许可并保留原作者署名。官方签名私钥不在仓库内，也不需要向维护者索取。
+发布源码和签名更新包按同一版本标记。先使用干净的 Git 工作区。下文中 `109` 是例子，后续发版需单调递增。构建前审查第三方许可并保留原作者署名。官方签名私钥不在仓库内，也不需要向维护者索取。
 
 ## 依赖与目录
 
@@ -37,31 +37,31 @@ openssl pkey -in /secure/desktop-private.pem -pubout -out tools/public/release-p
 
 ```powershell
 .\tools\candidate\build-primary-frame.ps1
-python tools/candidate/build_host.py --version 108 --private-key X:\secure\desktop-private.pem --public-key tools/public/release-public.pem
-python tools/candidate/pack.py --version 108 --output .local/app-win32 --application-only --public-key tools/public/release-public.pem
+python tools/candidate/build_host.py --version 109 --private-key X:\secure\desktop-private.pem --public-key tools/public/release-public.pem
+python tools/candidate/pack.py --version 109 --output .local/app-win32 --application-only --public-key tools/public/release-public.pem
 ```
 
 **Intel Mac**
 
 ```sh
 python3 tools/candidate/build-mac-rdp.py .local/mac-rdp
-python3 tools/candidate/pack.py --version 108 --output .local/app-darwin --application-only --public-key tools/public/release-public.pem --new-intel-runtime
+python3 tools/candidate/pack.py --version 109 --output .local/app-darwin --application-only --public-key tools/public/release-public.pem --new-intel-runtime
 ```
 
 **UOS / Debian amd64**
 
 ```sh
-python3 tools/candidate/pack.py --version 108 --output .local/app-linux --application-only --public-key tools/public/release-public.pem
+python3 tools/candidate/pack.py --version 109 --output .local/app-linux --application-only --public-key tools/public/release-public.pem
 ```
 
-各端得到 `.local/application-平台-x64-v108.tar.gz`。应用归档最多 64 MiB，展开后最多 128 MiB。重新构建请使用新的空输出目录。不能将其他架构或平台的原生程序直接混入归档。
+各端得到 `.local/application-平台-x64-v109.tar.gz`。应用归档最多 64 MiB，展开后最多 128 MiB。重新构建请使用新的空输出目录。不能将其他架构或平台的原生程序直接混入归档。
 
 ## 生成签名清单和离线安装包
 
 将同一个提交的三份归档送到签名环境的 `.local/dist/`，依次命名为 `win32-x64.tar.gz`、`darwin-x64.tar.gz`、`linux-x64.tar.gz`。签名前逐项检查来源、版本、文件清单和许可证。以下示例使用 POSIX shell。
 
 ```sh
-node tools/public/sign.cjs packages .local/dist 108 /secure/desktop-private.pem "$(git rev-parse HEAD)"
+node tools/public/sign.cjs packages .local/dist 109 /secure/desktop-private.pem "$(git rev-parse HEAD)"
 ```
 
 签名工具会保留输入，并生成 `manifest.json` 和按 SHA-256 命名的三个归档。把后四项和公开密钥带回安装器构建环境，无需带回私钥。从 [Electron 45.2.1 官方发行页](https://github.com/electron/electron/releases/tag/v45.2.1) 下载原始 `electron-v45.2.1-平台-x64.zip`，按原名放入 `.local/runtime/`。安装器工具会对照内置摘要验证。
@@ -76,4 +76,4 @@ python3 tools/public/desktop.py win32 --release .local/dist --runtime .local/run
 
 汇总三个安装包、更新清单、三个按摘要命名的归档和 `release-public.pem`。运行 `python3 tools/public/verify.py .local/dist --source "$(git rev-parse HEAD)"`。Windows 在独立空目录以 `/S /VERIFY /D=绝对路径` 测试安装器，`/D=` 放在最后。再用 `--windows-root 绝对路径` 检查安装后的内容。校验和与签名见 [安全说明](../SECURITY.md)。
 
-实际发布前请在三台测试机上分别验证首启、重启、更新、权限、断线恢复和卸载。替换原生依赖时需再次验证平台权限和签名。不要上传调试资料、命名未处理的输入归档、设备配置、网站邀请、签名私钥或本地日志。GitHub Release 标签采用 `notchshare-v108` 形式。
+实际发布前请在三台测试机上分别验证首启、重启、更新、权限、断线恢复和卸载。替换原生依赖时需再次验证平台权限和签名。不要上传调试资料、命名未处理的输入归档、设备配置、网站邀请、签名私钥或本地日志。GitHub Release 标签采用 `notchshare-v109` 形式。

@@ -85,7 +85,7 @@ Section "NotchShare"
     WriteRegStr HKCU "${REGKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
     WriteRegStr HKCU "${REGKEY}" "InstallLocation" "$INSTDIR"
     WriteRegStr HKCU "${REGKEY}" "Publisher" "NotchShare contributors"
-    WriteRegStr HKCU "${REGKEY}" "URLInfoAbout" "https://github.com/WuLan-creator/NotchShare-Desktop"
+    WriteRegStr HKCU "${REGKEY}" "URLInfoAbout" "https://github.com/WuLan-creator/NotchShare-OSS"
     WriteRegDWORD HKCU "${REGKEY}" "NoModify" 1
     WriteRegDWORD HKCU "${REGKEY}" "NoRepair" 1
     ReadRegStr $1 HKCR ".notchshare" ""

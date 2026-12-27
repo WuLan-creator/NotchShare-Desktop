@@ -55,7 +55,7 @@ export default function UpdateSettings({data,setAutomatic}:{data:Data;setAutomat
     {problem&&<p role="alert" className="note bad">{errorText(problem)}</p>}
     <Section title="updateChannel"/>
     <div className="box">
-      {update?.public_channel?<Row title="GitHub Releases" detail="WuLan-creator / NotchShare-Desktop" icon="link"/>:<Row title={configured?'GitHub':t('releasePeer')} icon={configured?'link':'devices'}
+      {update?.public_channel?<Row title="GitHub Releases" detail="WuLan-creator / NotchShare-OSS" icon="link"/>:<Row title={configured?'GitHub':t('releasePeer')} icon={configured?'link':'devices'}
         detail={configured?t('checkAccess'):t(pref.platform==='darwin'?'macUpdates':'peerSourceHint')}>
         <Button data-release-access="" aria-expanded={authorizing} aria-controls="releaseAuth"
           disabled={pending} label={authorizing?'cancel':configured?'updateAccess':'addAccess'}

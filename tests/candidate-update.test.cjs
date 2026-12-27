@@ -85,7 +85,7 @@ test('a new desktop release requires all three targets and cannot downgrade GitH
     assert.equal(Object.keys(release.files).length,4);
     const request=async(url,options)=>{
       assert.equal(options.method,undefined);
-      if(url.endsWith('/NotchShare-Desktop'))return Response.json({private:true,full_name:'WuLan-creator/NotchShare-Desktop'});
+      if(url.endsWith('/NotchShare-OSS'))return Response.json({private:true,full_name:'WuLan-creator/NotchShare-OSS'});
       if(url.endsWith('/commits/'+f.commit))return Response.json({sha:f.commit});
       if(url.endsWith('?per_page=100'))return Response.json([{tag_name:'notchshare-v101',draft:false,prerelease:false}]);
       assert.fail('a stale version must not create a draft');
@@ -189,7 +189,7 @@ test('GitHub publish leaves a draft on upload failure and only publishes after a
   try{
     const spec=releaseFiles(f.root,f.publicKey);
     const request=async(url,options)=>{
-      if(url.endsWith('/NotchShare-Desktop'))return Response.json({private:true,full_name:'WuLan-creator/NotchShare-Desktop'});
+      if(url.endsWith('/NotchShare-OSS'))return Response.json({private:true,full_name:'WuLan-creator/NotchShare-OSS'});
       if(url.endsWith('/commits/'+f.commit))return Response.json({sha:f.commit});
       if(url.endsWith('?per_page=100'))return Response.json(draft?[draft]:[]);
       if(url.endsWith('/releases')){
@@ -371,11 +371,29 @@ test('a failed auto-install preserves manual retry but never pins future updates
   }finally{fs.rmSync(f.root,{recursive:true});}
 });
 
+test('public installers, docs and website help share the update source and keep the v108 app identity',()=>{
+  const repo='WuLan-creator/NotchShare-OSS';
+  const source=new GitHubUpdateSource(__dirname,{},async()=>assert.fail('unexpected network request'),true);
+  assert.equal(source.api,'https://api.github.com/repos/'+repo);
+  const read=name=>fs.readFileSync(path.join(__dirname,'..',name),'utf8');
+  const origin='https://github.com/'+repo;
+  for(const file of ['README.md','README.en.md']){
+    for(const name of ['NotchShare-Windows-x64-Setup.exe','NotchShare-macOS-Intel.zip','notchshare-uos-amd64.deb','SHA256SUMS']){
+      assert.ok(read(file).includes(origin+'/releases/latest/download/'+name),file+' '+name);
+    }
+  }
+  assert.ok(read('ui/app/eisland-runtime.cjs').includes(origin+'/blob/main/docs/website.md'));
+  const windows=read('tools/public/windows.nsi'),linux=read('tools/public/desktop.py');
+  assert.ok(windows.includes(origin)&&windows.includes('NotchShare-Desktop-1'));
+  assert.ok(linux.includes('Homepage: '+origin)&&linux.includes('Package: notchshare-desktop'));
+  assert.ok(read('ui/updater/mac-entry.cjs').includes('NotchShare Desktop Runtime'));
+});
+
 test('public updates require a signed release and never read or send a private token',async()=>{
  const f=githubFixture(true,'desktop');
  try{
    const source=new GitHubUpdateSource(f.root,{isEncryptionAvailable:()=>assert.fail()},async(url,{headers})=>{
-     assert.ok(url.startsWith('https://api.github.com/repos/WuLan-creator/NotchShare-Desktop/releases/'));
+     assert.ok(url.startsWith('https://api.github.com/repos/WuLan-creator/NotchShare-OSS/releases/'));
      assert.equal(headers.Authorization,undefined);
      if(url.endsWith('/latest'))return Response.json({tag_name:'notchshare-v2',assets:f.assets});
      if(url.endsWith('/10'))return new Response(f.manifest);

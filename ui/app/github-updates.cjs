@@ -7,7 +7,7 @@ const { Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { atomic, verify, verifyFile } = require('../updater/common.cjs');
 
-const API = 'https://api.github.com/repos/WuLan-creator/NotchShare-Desktop';
+const API = 'https://api.github.com/repos/WuLan-creator/NotchShare-OSS';
 const ASSET_HOSTS = new Set(['release-assets.githubusercontent.com', 'objects.githubusercontent.com', 'github-releases.githubusercontent.com']);
 const MANIFEST_LIMIT = 64 * 1024;
 const RELEASE_LIMIT = 256 * 1024;
@@ -28,7 +28,7 @@ class GitHubUpdateSource {
   constructor(directory, storage, request = fetch, publicChannel = require('./public-channel.cjs').isPublic()) {
     this.publicChannel = publicChannel;
     this.channel = publicChannel ? 'desktop' : 'candidate';
-    this.api = publicChannel ? 'https://api.github.com/repos/WuLan-creator/NotchShare-Desktop' : API;
+    this.api = publicChannel ? 'https://api.github.com/repos/WuLan-creator/NotchShare-OSS' : API;
     this.directory = directory;
     this.storage = storage;
     this.request = request;

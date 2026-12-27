@@ -2,7 +2,7 @@
 
 **Move between computers, share a clipboard and respond to your own website from a small desktop island.**
 
-[简体中文](README.md) · [Latest release](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest) · [Connect devices](docs/connections.md) · [Website integration](docs/website.md) · [Build from source](docs/build.md)
+[简体中文](README.md) · [Latest release](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest) · [Connect devices](docs/connections.md) · [Website integration](docs/website.md) · [Build from source](docs/build.md)
 
 ![Light and dark variants of the NotchShare desktop island](docs/images/islands.png)
 
@@ -10,13 +10,19 @@
 
 | Platform | Download | Install |
 | --- | --- | --- |
-| Windows x64 | [Setup EXE](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/NotchShare-Windows-x64-Setup.exe) | Install for the current user. |
-| macOS Intel | [App ZIP](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/NotchShare-macOS-Intel.zip) | Unzip and drag the app to Applications. Allow only the OS permissions you need. |
-| UOS / Debian amd64 | [DEB](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/notchshare-uos-amd64.deb) | Open in your package manager or use `sudo apt install ./notchshare-uos-amd64.deb`. Use an X11 session for desktop control. |
+| Windows x64 | [Setup EXE](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/NotchShare-Windows-x64-Setup.exe) | Install for the current user. |
+| macOS Intel | [App ZIP](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/NotchShare-macOS-Intel.zip) | Unzip and drag the app to Applications. Allow only the OS permissions you need. |
+| UOS / Debian amd64 | [DEB](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/notchshare-uos-amd64.deb) | Open in your package manager or use `sudo apt install ./notchshare-uos-amd64.deb`. Use an X11 session for desktop control. |
 
-[Checksums](https://github.com/WuLan-creator/NotchShare-Desktop/releases/latest/download/SHA256SUMS) · [Security](SECURITY.md) · [Release history](CHANGELOG.md)
+[Checksums](https://github.com/WuLan-creator/NotchShare-OSS/releases/latest/download/SHA256SUMS) · [Security](SECURITY.md) · [Release history](CHANGELOG.md)
 
 The Windows installer has no Authenticode signature. The macOS app is ad hoc signed and has not been notarized. Check the release and its detached signature before installing. The public distribution has a separate profile and signed GitHub release channel.
+
+### First launch and upgrades
+
+Open the desktop client from the island or the system tray. Use the page list in **Settings** to show and reorder optional pages such as to-dos and website monitoring. Try the [local website example](docs/website.md) to simulate alerts, recovery and approvals.
+
+**Already on public v108?** Keep automatic updates enabled or check for updates in Settings. Version 109 keeps the signing key and the local profile, including existing pairings. Future updates come from this repository. If the download fails, install the matching package above over the existing installation.
 
 ## Pair two computers
 

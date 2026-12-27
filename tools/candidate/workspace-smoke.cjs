@@ -182,7 +182,7 @@ async function run(){
       await click('[data-release-access]');
       check(!await query('#releaseKey'),'access_still_open');
       }else{
-        check(await evaluate("document.querySelector('[data-updates]').textContent.includes('NotchShare-Desktop')"),'public_channel_missing');
+        check(await evaluate("document.querySelector('[data-updates]').textContent.includes('NotchShare-OSS')"),'public_channel_missing');
         await capture('30-public-update');
       }
       log.updateControls=true;

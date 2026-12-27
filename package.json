@@ -1,6 +1,6 @@
 {
   "name": "notchshare-desktop",
-  "version": "108.0.0",
+  "version": "109.0.0",
   "private": true,
   "license": "SEE LICENSE IN THIRD_PARTY_NOTICES.md",
   "packageManager": "pnpm@11.25.0",

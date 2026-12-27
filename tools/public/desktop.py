@@ -176,7 +176,7 @@ Maintainer: NotchShare <203660186+WuLan-creator@users.noreply.github.com>
 Installed-Size: {total//1024+800}
 Depends: libc6, libgtk-3-0, libnss3, libnspr4, libatk-bridge2.0-0, libx11-6, libxss1, libxtst6, libgbm1, libasound2, libdrm2, libnotify4, libsecret-1-0, xdg-utils, ca-certificates
 Recommends: x11vnc, xauth, x11-utils, python3, flatpak, xdotool
-Homepage: https://github.com/WuLan-creator/NotchShare-Desktop
+Homepage: https://github.com/WuLan-creator/NotchShare-OSS
 Description: NotchShare desktop and island
  Share files, input and clipboard between trusted computers. Receive website
  status updates and handle requests in a compact desktop panel.
